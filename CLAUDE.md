@@ -12,6 +12,8 @@ This repository runs the Eco Market at the Krabi Rewild festival. It holds the v
 - **The five promises every vendor makes:** no single-use plastic; compostable or reusable packaging only; sort waste and compost food scraps on site; pay the green deposit; sell only the items approved from the application.
 - **Categories:** Food, Drinks, Desserts and bakes, Wellness and body care, Arts and crafts, Clothing and textiles, Plants and farm produce, Something else.
 
+- **Past vendors:** everyone who took part in earlier years is in the lead's vendor group chat and hears about the festival there. The team does not scout them or draft invitations for them unless the lead asks.
+
 The form (`vendor-form/index.html`, `CONFIG` block) is the source of truth for fees and rules. If this page and the form disagree, the form wins and this page gets fixed.
 
 ## Where things live
@@ -19,7 +21,7 @@ The form (`vendor-form/index.html`, `CONFIG` block) is the source of truth for f
 | What | Where |
 |---|---|
 | Applications, statuses, payments | Google Sheet **"Eco Market 2027 – Vendor applications"**, tabs `Applications` and `Dashboard` |
-| Team working tabs | Same sheet: `Leads` (scouting), `Scorecard` (fit scores), `Budget` (money in and out), `Booth plan` (site), `Green audit` (on-site checks). Each is created by its owner on first use. |
+| Team working tabs | Same sheet: `Leads` (scouting, new vendors only), `Scorecard` (fit scores), `Budget` (money in and out), `Booth plan` (site), `Green audit` (on-site checks). Each is created by its owner on first use. |
 | Vendor logos and photos | Drive folder **"Krabi Rewild Eco Market 2027 - vendor photos"** |
 | Documents the team writes | Drive folder **"Krabi Rewild Eco Market"** |
 | Earlier years, for reference | Drive: "Eco Market Vendors Planning and Infos", "EcoMarket - Expense & Income Tracker", the "ZONES \| ECO MARKET" and "6. Eco Market" folders, the Rewild waste management reports, the 2025 event report |
