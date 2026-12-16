@@ -3,11 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Krabi Rewild vendor application</title>
+<title>Eco Market vendor registration · Krabi Rewild 2027</title>
+<meta name="description" content="Apply for a stall at the Krabi Rewild Eco Market, 26 to 28 March 2027 at Spirit Mountain, Ao Nang. Local, organic, handmade and upcycled goods. สมัครออกร้านได้ที่นี่">
+<meta name="theme-color" content="#E3A6CF">
+<link rel="icon" type="image/png" sizes="48x48" href="img/icon-48.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Krabi Rewild">
+<meta property="og:title" content="Eco Market vendor registration · Krabi Rewild 2027">
+<meta property="og:description" content="Apply for a stall at the Eco Market, 26 to 28 March 2027, Spirit Mountain, Ao Nang. สมัครออกร้านได้ที่นี่">
+<meta property="og:image" content="https://mrgreenll.github.io/krabi-rewild-eco-market/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Vendor registration form for the Eco Market at the Krabi Rewild festival, 26 to 28 March 2027 at Spirit Mountain in Ao Nang. Vendors answer five steps about their business, products, stall size and green vendor promises, in English or Thai, and see their stall summary and fees build beside the form. Header in the style of the 2027 festival poster: a grainy sunset gradient of lilac, pink, red, orange and yellow, the white ReWild wordmark over a red bloom, white dotted folk flowers that turn slowly while glowing white specks drift up behind the text and the red bloom behind the logo slowly swells and settles like breathing (a pause button sits beside the language switch), and the poster's own hand lettering (Krabi, the Thai festival name, Spirit Mountain Chong Pli, Homegrown and the Eco Market title are traced from the posters), with market photos in soft shapes on a cream page. The form sits inside a bamboo market booth with a thatched roof and string lights, and the stall summary hangs beside it as a sign. Also called a market stall application or vendor sign-up form.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300..700&amp;family=Charmonman:wght@700&amp;family=Covered+By+Your+Grace&amp;family=Mali:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300..700&amp;family=Covered+By+Your+Grace&amp;family=Mali:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 :root{
   /* Layout: the 2027 Rewild poster turned into a page. A grainy sunset gradient with the white
@@ -27,7 +39,6 @@
   --line:rgba(33,28,23,.16);
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.7 0 0 0 -.35 0 1.7 0 0 -.35 0 0 1.7 0 -.35 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --font-display:"Covered By Your Grace","Mali","Noto Sans Thai",cursive;
-  --font-script:"Charmonman","Mali",cursive;
   --font-caps:"Helvetica Neue",Helvetica,Arial,"Anuphan","Noto Sans Thai",sans-serif;
   --font-body:"Anuphan","Noto Sans Thai","Leelawadee UI",system-ui,-apple-system,"Segoe UI",sans-serif;
   --r:14px;
@@ -296,6 +307,8 @@ html[lang="th"] .sign{line-height:1.5}
 .foot{border-radius:44px 44px 0 0;background:linear-gradient(90deg,#D9609A 0%,#E13834 58%,#DF4A2C 100%);text-shadow:0 1px 10px rgba(150,20,40,.35)}
 .foot .wrap{padding-block:30px 40px;display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center;font-family:var(--font-caps);font-weight:700;font-size:1.1rem;letter-spacing:.04em}
 .foot img{height:60px;width:auto;display:block}
+.foot-link{color:#fff;text-underline-offset:4px}
+.foot-link:hover{text-decoration-thickness:2px}
 .foot-brand{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 22px}
 .w-ecf{width:min(72vw,300px)}
 .foot .burst{width:150px;left:-58px;bottom:-64px;opacity:.75;animation-duration:64s}
@@ -341,12 +354,20 @@ html[lang="th"] .sign.empty{font-size:1.15rem}
   .foot .wrap{justify-content:center;text-align:center}
   .facts{grid-template-columns:1fr}
   .strip{grid-template-columns:1fr 1fr}
+  .stepper{flex-wrap:nowrap;gap:2px;align-items:center}
+  .stepper li{min-width:0}
   .st:not(.on) .st-l{display:none}
-  .st{padding-right:4px}
-  .st.on{padding-right:12px}
+  .st{padding:2px;max-width:100%}
+  .st-n{width:24px;height:24px;flex:none;font-size:.8rem}
+  .st.on .st-n{width:26px;height:26px}
+  .st.on{padding-right:10px;gap:6px}
+  .st-l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9rem}
+  .tiles{grid-template-columns:1fr 1fr;gap:8px}
+  .tiles .chip{min-height:88px;padding:12px;gap:8px}
   .rev dl{grid-template-columns:1fr;gap:0}
   .rev dd{margin-bottom:8px}
-  .nav .btn{flex:1}
+  .nav .btn{flex:1 1 auto}
+  .nav .spacer{display:none}
   .hero{border-radius:0 0 28px 28px}
   .booth{padding-inline:11px}
   .post{width:11px}
@@ -462,6 +483,7 @@ html[lang="th"] .sign.empty{font-size:1.15rem}
   <div class="wrap">
     <span class="foot-brand"><img src="img/rewild-logo-white.png" alt="Krabi ReWild" width="748" height="263" loading="lazy"><svg class="word w-ecf" viewBox="0 0 4315 325" role="img" aria-label="Eco Community Festival"><use href="#w-ecf"/></svg></span>
     <span data-t="foot.line">Krabi Rewild Festival · Eco Market · 26 to 28 March 2027 · Spirit Mountain, Ao Nang</span>
+    <a class="foot-link" href="https://www.krabirewild.com/">krabirewild.com</a>
   </div>
 </footer>
 
@@ -592,7 +614,7 @@ en: {
   "done.new":"Start a new application",
 
   "stall.cap":"Your stall so far","stall.name":"Your stall name","stall.cat":"Pick a category",
-  "stall.fee":"Stall fee","stall.discount":"Green vendor discount, 10%","stall.deposit":"Green deposit, refundable","stall.total":"Total","stall.pick":"Pick a size",
+  "stall.fee":"Stall fee","stall.discount":"Green discount, 10%","stall.deposit":"Green deposit, refundable","stall.total":"Total","stall.pick":"Pick a size",
   "stall.pledge":"Green vendor promise",
   "meter":"{n} of {m} answers in"
 },
