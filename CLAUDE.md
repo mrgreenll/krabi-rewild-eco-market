@@ -11,6 +11,7 @@ This repository runs the Eco Market at the Krabi Rewild festival. It holds the v
 - **Green deposit:** 500 THB, returned after the festival when the guidelines are met.
 - **The five promises every vendor makes:** no single-use plastic; compostable or reusable packaging only; sort waste and compost food scraps on site; pay the green deposit; sell only the items approved from the application.
 - **Categories:** Food, Drinks, Desserts and bakes, Wellness and body care, Arts and crafts, Clothing and textiles, Plants and farm produce, Something else.
+- **Past vendors:** everyone who took part in earlier years is in the lead's vendor group chat and hears about the festival there. The team does not scout them or draft invitations for them unless the lead asks.
 
 The form (`vendor-form/index.html`, `CONFIG` block) is the source of truth for fees and rules. If this page and the form disagree, the form wins and this page gets fixed.
 
@@ -19,7 +20,7 @@ The form (`vendor-form/index.html`, `CONFIG` block) is the source of truth for f
 | What | Where |
 |---|---|
 | Applications, statuses, payments | Google Sheet **"Eco Market 2027 – Vendor applications"**, tabs `Applications` and `Dashboard` |
-| Team working tabs | Same sheet: `Leads` (scouting), `Scorecard` (fit scores), `Budget` (money in and out), `Booth plan` (site), `Green audit` (on-site checks). Each is created by its owner on first use. |
+| Team working tabs | Same sheet: `Leads` (scouting, new vendors only), `Scorecard` (fit scores), `Budget` (money in and out), `Booth plan` (site), `Green audit` (on-site checks). Each is created by its owner on first use. |
 | Vendor logos and photos | Drive folder **"Krabi Rewild Eco Market 2027 - vendor photos"** |
 | Documents the team writes | Drive folder **"Krabi Rewild Eco Market"** |
 | Earlier years, for reference | Drive: "Eco Market Vendors Planning and Infos", "EcoMarket - Expense & Income Tracker", the "ZONES \| ECO MARKET" and "6. Eco Market" folders, the Rewild waste management reports, the 2025 event report |
@@ -55,6 +56,7 @@ Specialists report back to the chief of staff, not to the lead directly, so each
 4. **Say what is not known.** No invented vendors, contacts, prices or facts. Anything unconfirmed is marked as such.
 5. **Vendor-facing text is bilingual.** Thai first for Thai vendors, English first otherwise, both when unsure. Plain, warm, short.
 6. **The live things are live.** Pushing to `main` publishes the form. The sheet script is pasted into the sheet by hand. The checks answer in place of the sheet and must never post to the real one.
+7. **Our deadlines are ours.** The dates in `team/TIMELINE.md`, including the 14 February application target, are for the team to work towards. They never appear on the form, in a post or in a message to a vendor, and the form is not closed on a date. The lead keeps room for late vendors and last-minute changes. To give vendors a reason to apply soon, say that spaces are limited and applications are reviewed as they arrive, which is true. A date a vendor must act by, such as when a payment is due, is shared only once the lead has set it for sharing.
 
 ## Working on the code
 

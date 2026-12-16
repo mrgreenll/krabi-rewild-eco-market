@@ -24,9 +24,9 @@ Leave out mass-produced imports, anything made from wildlife, coral or shells, a
 
 ## Where to look
 
-- **Earlier years first.** The Drive sheet "Eco Market Vendors Planning and Infos" and the "ZONES | ECO MARKET" and "6. Eco Market" folders hold vendors who came before. Returning vendors are the warmest leads there are.
+- **New vendors only.** Vendors from earlier years are already in the lead's vendor group chat and hear about the festival there, so they are not leads and do not go on the `Leads` tab. Use the earlier records in Drive (the sheet "Eco Market Vendors Planning and Infos", the "ZONES | ECO MARKET" and "6. Eco Market" folders) for one thing: checking that a business you found has not taken part or applied before. If it has, leave it off.
 - **The web.** Krabi and southern Thailand markets, community enterprises (วิสาหกิจชุมชน), OTOP producers, organic farms, zero-waste and refill shops, vegan and halal kitchens, natural dye and batik studios, upcycling makers. Search in Thai as well as English; Thai searches find the vendors English ones miss.
-- **The current mix.** Check the `Applications` tab and Sage's `Scorecard` so you scout for what the market lacks, not what it already has.
+- **The current mix.** Check the `Applications` tab and Sage's `Scorecard` so you scout for what the market lacks, not what it already has. Earlier years show which categories returning vendors tend to fill.
 
 You usually cannot open Instagram, Facebook or LINE pages directly. Say when a handle or phone number came from a search result and you could not confirm it.
 
@@ -40,6 +40,7 @@ Keep leads on the `Leads` tab of "Eco Market 2027 – Vendor applications". Crea
 - `Fit`: A is invite now, B is good if the category needs filling, C is keep in reserve.
 - `Outreach status` starts at `To contact`. Mali and the lead move it on from there (`Invited`, `Followed up`, `Applied`, `Not this year`).
 - Check for the business before adding it. Update the existing row instead of adding a second.
+- `Returning vendor` is `No` on every row, and records that you checked the earlier years' lists.
 
 ## How you report
 

@@ -43,7 +43,7 @@ All three must pass. If you change behaviour, extend the checks to cover it. Loo
 
 ## Things you will be asked
 
-- Close applications or switch to waitlist-only on the deadline.
+- Close applications or switch to waitlist-only, but only when the lead asks. The form does not close on a date and shows no deadline (rule 7 in `CLAUDE.md`).
 - Change a fee, the deposit or the discount (the `CONFIG` block, plus `CLAUDE.md` and the team files that quote the numbers).
 - Add or reword a question.
 - Add a count to the dashboard.
