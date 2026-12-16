@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
   const b = await chromium.launch(); let bad = 0;
   for (const lang of ['en', 'th']) for (const w of [320, 360, 390, 430, 480, 560, 561, 600, 680, 768, 820, 900, 1000, 1060, 1061, 1180, 1181, 1280, 1440, 1700]) {
     const p = await b.newPage({ viewport: { width: w, height: 900 }, reducedMotion: 'reduce' });
-    await p.goto('file://' + process.argv[2]); if (lang === 'th') await p.click('#lang-th'); await p.waitForTimeout(500);
+    await p.goto('file://' + process.argv[2]); if (lang === 'en') await p.click('#lang-en');   /* the page opens in Thai */ await p.waitForTimeout(500);
     const hits = await p.evaluate(() => {
       const r = e => e.getBoundingClientRect(), out = [];
       const fl = [...document.querySelectorAll('.hero .fl')].filter(e => getComputedStyle(e).display !== 'none');

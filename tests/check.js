@@ -21,10 +21,25 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVR
   // ticking a box can redraw the step and replace the input, so look the box up again before judging it
   const tick = async sel => { for (let i = 0; i < 3; i++) { await p.click(sel, { force: true }); await p.waitForTimeout(120); if (await p.isChecked(sel)) return; } throw new Error('could not tick ' + sel); };
   await p.goto(url); await p.waitForTimeout(1500);
+  // a first visit opens in Thai, whatever the browser's language; the rest of this run reads the English wording
+  const defaultLang = await p.evaluate(() => document.documentElement.lang + ' / ' + document.querySelector('#hero-cta').innerText.trim());
+  const pauseButton = await p.locator('#motion-toggle').count();
+  await p.click('#lang-en'); await p.waitForTimeout(300);
   await p.screenshot({ path: out + '1-top.png', fullPage: true });
   // empty continue shows errors
   await p.click('#btn-next');
   const errCount = await p.locator('.err:not([hidden])').count();
+  // each box only takes its own kind of answer
+  const fmt = {};
+  await p.fill('#f-phone', ''); await p.type('#f-phone', 'call me 08a1-234 ๕๖๗๘'); fmt.phoneKeepsDigitsOnly = await p.inputValue('#f-phone');
+  await p.fill('#f-phone', '12345'); await p.locator('#f-phone').blur(); fmt.shortPhone = await p.locator('#err-phone').innerText();
+  await p.fill('#f-email', 'mali@example'); await p.locator('#f-email').blur(); fmt.badEmail = await p.locator('#err-email').innerText();
+  await p.fill('#f-email', 'mali@example.com'); await p.locator('#f-email').blur(); fmt.goodEmailClears = !(await p.locator('#err-email').isVisible());
+  await p.fill('#f-line', 'ร้าน มะลิ'); await p.locator('#f-line').blur(); fmt.thaiLineId = await p.locator('#err-line').innerText();
+  await p.fill('#f-line', '@baancoconut'); await p.locator('#f-line').blur(); fmt.goodLineClears = !(await p.locator('#err-line').isVisible());
+  await p.fill('#f-contact', '12345'); await p.locator('#f-contact').blur(); fmt.numberAsName = await p.locator('#err-contact').innerText();
+  fmt.stars = await p.locator('#step-host .req').count() + ' on step 1, labels: ' + (await p.locator('#step-host label .req, #step-host legend .req').evaluateAll(els => els.map(e => e.closest('[data-f]').dataset.f).join(',')));
+  fmt.phoneKeyboard = await p.getAttribute('#f-phone', 'type') + '/' + await p.getAttribute('#f-phone', 'inputmode');
   // step 1
   await p.fill('#f-brand', 'Baan Coconut Soap'); await p.fill('#f-about', 'Family coconut pancakes from Ao Nang.'); await p.fill('#f-contact', 'Mali S.'); await p.fill('#f-phone', '081 234 5678');
   await p.fill('#f-based', 'Ao Nang, Krabi'); await tick('#f-prefer-line');
@@ -41,6 +56,7 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVR
   // step 3
   await p.click('#btn-next'); await p.waitForTimeout(200); console.log('days error when unticked:', JSON.stringify(await p.locator('#err-days').innerText()));
   await tick('#f-days-all');
+  await p.type('#f-staff', 'two 0x2.5'); fmt.staffKeepsDigitsOnly = await p.inputValue('#f-staff'); fmt.staffKeyboard = await p.getAttribute('#f-staff', 'inputmode');
   await tick('#f-space-s43'); await p.fill('#f-staff', '2');
   const feesNoBadge = await p.locator('#stall-fees').innerText(); await tick('#f-green25-yes'); await p.click('#f-power-appliances', { force: true });   /* choosing this redraws the step, so the old radio is replaced */
   const appliancesShown = await p.locator('[data-f="appliances"]').isVisible();
@@ -75,10 +91,10 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVR
   // mobile, Thai
   const m = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
   m.on('pageerror', e => errors.push('m pageerror: ' + e.message));
-  await m.goto(url); await m.click('#lang-th'); await m.waitForTimeout(1200);
+  await m.goto(url); await m.waitForTimeout(1200);   // opens in Thai by itself
   await m.screenshot({ path: out + '5-mobile-th.png', fullPage: true });
   const overflow = await m.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   const fonts = await p.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family).filter((v, i, a) => a.indexOf(v) === i));
-  console.log(JSON.stringify({ sendError, draftKeptAfterFail, draftClearedAfterSend, posts: posts.length, postedRef: posted.ref, postedPhotos: (posted.photos || []).length, postedKeys: Object.keys(posted), feesNoBadge, fees, nPhotos, errCount, appliancesShown, pledgeErr, consentErr, doneText, row: JSON.parse(row), restored, stepAfterReload, overflow, fonts, errors }, null, 1));
+  console.log(JSON.stringify({ defaultLang, pauseButton, fmt, sendError, draftKeptAfterFail, draftClearedAfterSend, posts: posts.length, postedRef: posted.ref, postedPhotos: (posted.photos || []).length, postedKeys: Object.keys(posted), feesNoBadge, fees, nPhotos, errCount, appliancesShown, pledgeErr, consentErr, doneText, row: JSON.parse(row), restored, stepAfterReload, overflow, fonts, errors }, null, 1));
   await b.close();
 })();

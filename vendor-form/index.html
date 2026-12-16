@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" id="top">
+<html lang="th" id="top">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,7 +16,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Vendor registration form for the Eco Market at the Krabi Rewild festival, 26 to 28 March 2027 at Spirit Mountain in Ao Nang. Vendors answer five steps about their business, products, stall size and green vendor promises, in English or Thai, and see their stall summary and fees build beside the form. Header in the style of the 2027 festival poster: a grainy sunset gradient of lilac, pink, red, orange and yellow, the white ReWild wordmark over a red bloom, white dotted folk flowers that turn slowly while glowing white specks drift up behind the text and the red bloom behind the logo slowly swells and settles like breathing (a pause button sits beside the language switch), and the poster's own hand lettering (Krabi, the Thai festival name, Spirit Mountain Chong Pli, Homegrown and the Eco Market title are traced from the posters), with market photos in soft shapes on a cream page. The form sits inside a bamboo market booth with a thatched roof and string lights, and the stall summary hangs beside it as a sign. Also called a market stall application or vendor sign-up form.">
+<meta name="claude:search" content="Vendor registration form for the Eco Market at the Krabi Rewild festival, 26 to 28 March 2027 at Spirit Mountain in Ao Nang. Vendors answer five steps about their business, products, stall size and green vendor promises, in English or Thai, and see their stall summary and fees build beside the form. Header in the style of the 2027 festival poster: a grainy sunset gradient of lilac, pink, red, orange and yellow, the white ReWild wordmark over a red bloom, white dotted folk flowers that turn slowly while glowing white specks drift up behind the text and the red bloom behind the logo slowly swells and settles like breathing, and the poster's own hand lettering (Krabi, the Thai festival name, Spirit Mountain Chong Pli, Homegrown and the Eco Market title are traced from the posters), with market photos in soft shapes on a cream page. The form sits inside a bamboo market booth with a thatched roof and string lights, and the stall summary hangs beside it as a sign. Also called a market stall application or vendor sign-up form.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300..700&amp;family=Covered+By+Your+Grace&amp;family=Mali:wght@500;600;700&amp;display=swap" rel="stylesheet">
@@ -82,7 +82,7 @@ button,input,textarea{font:inherit;color:inherit}
 .hero .f2{width:128px;left:max(9%,calc(50% - 500px));bottom:64px;transform:rotate(-12deg)}
 .hero .f3{width:118px;right:max(3%,calc(50% - 590px));top:92px;transform:rotate(14deg)}
 .hero .f4{width:250px;right:max(1%,calc(50% - 620px));bottom:36px}
-/* slow background motion: flowers turn, pollen drifts. Paused by the button, off-screen, or reduced-motion */
+/* slow background motion: flowers turn, pollen drifts. Paused off-screen or under reduced-motion */
 @keyframes spin{to{rotate:360deg}}
 @keyframes breathe{from{scale:1}to{scale:1.075}}
 @keyframes sway{from{rotate:-5deg;scale:1}to{rotate:5deg;scale:1.03}}
@@ -93,13 +93,9 @@ button,input,textarea{font:inherit;color:inherit}
 .fl.peony{animation:sway 6.5s ease-in-out infinite alternate;transform-origin:50% 60%}
 .motes{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .motes i{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fff 0 30%,rgba(255,255,255,.45) 48%,rgba(255,255,255,0) 72%);opacity:0;animation:mote var(--d) linear var(--w) infinite}
-.still .fl,.still .motes i,.still .emblem::before,.away .fl,.away .motes i,.away .emblem::before{animation-play-state:paused}
+.away .fl,.away .motes i,.away .emblem::before{animation-play-state:paused}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:20px 0}
 .top-tools{display:flex;align-items:center;gap:10px}
-.motion{flex:none;width:40px;height:40px;padding:0;border:2px solid #fff;border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}
-.motion svg{width:15px;height:15px;fill:currentColor}
-.motion .i-play,.still .motion .i-pause{display:none}
-.still .motion .i-play{display:block}
 .word{display:block;fill:currentColor;height:auto;overflow:visible}
 .hero .word{filter:drop-shadow(0 1px 5px rgba(150,40,20,.4))}
 .brandline{display:block;color:inherit;padding-block:8px}
@@ -209,6 +205,10 @@ h3:focus{outline:none}
 .field>label,.field legend{font-weight:600;display:block}
 .field>label.btn{display:inline-flex}
 .field legend{margin-bottom:7px}
+.req{color:var(--red-deep);font-weight:700;margin-left:4px}
+.opt input:checked+.chip .req{color:var(--butter)}
+.req-note{margin-top:10px;font-size:.9rem;color:var(--ink-soft)}
+.req-note .req{margin-left:0}
 .opt-tag{font-weight:400;font-size:.85rem;color:var(--ink-soft);margin-left:6px}
 .hint{font-size:.92rem;color:var(--ink-soft)}
 input[type="text"],input[type="tel"],input[type="email"],input[type="number"],textarea{width:100%;background:#fff;border:1.5px solid #8D8375;border-radius:var(--r);padding:12px 14px;font-size:16px;min-height:48px}
@@ -379,13 +379,12 @@ html[lang="th"] .sign.empty{font-size:1.15rem}
   .w-brand{width:112px}
   .top{gap:10px}
   .top-tools{gap:6px}
-  .motion{width:36px;height:36px}
   .lang button{padding-inline:10px}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
   .fl,.motes i,.emblem::before{animation:none!important}
-  .motes,.motion{display:none}
+  .motes{display:none}
 }
 </style>
 </head>
@@ -399,7 +398,6 @@ html[lang="th"] .sign.empty{font-size:1.15rem}
     <div class="top">
       <a class="brandline" href="#top" aria-label="Eco Market"><svg class="word w-brand" viewBox="0 0 1954 296" aria-hidden="true"><use href="#w-ecomarket"/></svg></a>
       <div class="top-tools">
-        <button type="button" class="motion" id="motion-toggle" aria-label="Pause background animation"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1"/><rect x="9.4" y="2" width="3.6" height="12" rx="1"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.3v11.4a.8.8 0 0 0 1.2.7l9-5.7a.8.8 0 0 0 0-1.4l-9-5.7a.8.8 0 0 0-1.2.7z"/></svg></button>
         <div class="lang" role="group" aria-label="Language / ภาษา">
           <button type="button" id="lang-en" aria-pressed="true">EN</button>
           <button type="button" id="lang-th" aria-pressed="false" lang="th">ไทย</button>
@@ -509,8 +507,6 @@ en: {
   "hero.motto":"Honouring culture · Celebrating nature · Uniting people",
   "hero.lead":"A celebration of sustainability, community and nature. We are looking for local, organic, handmade and upcycled goods, and the people who make them.",
   "hero.cta":"Start your application",
-  "motion.pause":"Pause background animation",
-  "motion.play":"Play background animation",
   "fact.when.k":"When","fact.when.v":"Fri 26 to Sun 28 March 2027","fact.when.s":"Spirit Mountain, Ao Nang, Krabi. Stalls stay all three days.",
   "fact.stall.k":"Stalls","fact.stall.s":"10% off for 2025 green badge vendors",
   "fact.dep.k":"Green deposit","fact.dep.s":"Returned after the festival when you follow the guidelines",
@@ -601,7 +597,10 @@ en: {
   "preview.note":"Preview mode: this form is not connected yet, so sending is switched off.",
 
   "e.required":"Please fill this in.","e.choose":"Please choose one.","e.atleast":"Choose at least one.",
-  "e.email":"That email address does not look right.","e.pledge":"Please tick every promise to apply.","e.consent":"Please tick this box to send.",
+  "e.email":"That email address does not look right. It should look like name@example.com.",
+  "e.phone":"Please enter a phone number in digits, like 081 234 5678.","e.number":"Please enter a number, 1 or more.",
+  "e.line":"A LINE ID has no spaces and uses English letters, numbers, dots, dashes or underscores.","e.name":"Please enter a name.",
+  "required":"required","req.note":"Required","e.pledge":"Please tick every promise to apply.","e.consent":"Please tick this box to send.",
   "e.send":"We could not send your application. Your answers are still saved on this device. Check your connection and try again.",
 
   "done.title":"Application received",
@@ -625,8 +624,6 @@ th: {
   "hero.motto":"เคารพวัฒนธรรม · เชิดชูธรรมชาติ · รวมพลังชุมชน",
   "hero.lead":"งานเฉลิมฉลองความยั่งยืน ชุมชน และธรรมชาติ เรากำลังมองหาสินค้าท้องถิ่น ออร์แกนิก งานทำมือ และงานอัปไซเคิล พร้อมเรื่องราวของคนทำ",
   "hero.cta":"เริ่มกรอกใบสมัคร",
-  "motion.pause":"หยุดภาพเคลื่อนไหวพื้นหลัง",
-  "motion.play":"เล่นภาพเคลื่อนไหวพื้นหลัง",
   "fact.when.k":"วันที่","fact.when.v":"ศุกร์ 26 ถึง อาทิตย์ 28 มีนาคม 2570","fact.when.s":"Spirit Mountain อ่าวนาง กระบี่ ทุกร้านออกร้านครบทั้งสามวัน",
   "fact.stall.k":"ขนาดบูธ","fact.stall.s":"ร้านที่ได้ตรา Green Vendor ปี 2025 รับส่วนลด 10%",
   "fact.dep.k":"เงินมัดจำจัดการขยะ","fact.dep.s":"คืนให้หลังจบงานเมื่อปฏิบัติตามแนวทาง",
@@ -717,7 +714,10 @@ th: {
   "preview.note":"โหมดตัวอย่าง แบบฟอร์มยังไม่ได้เชื่อมต่อ จึงยังส่งข้อมูลไม่ได้",
 
   "e.required":"กรุณากรอกข้อมูลนี้","e.choose":"กรุณาเลือกหนึ่งข้อ","e.atleast":"กรุณาเลือกอย่างน้อยหนึ่งข้อ",
-  "e.email":"รูปแบบอีเมลไม่ถูกต้อง","e.pledge":"กรุณาเลือกให้ครบทุกข้อ","e.consent":"กรุณาเลือกช่องนี้ก่อนส่ง",
+  "e.email":"รูปแบบอีเมลไม่ถูกต้อง ตัวอย่าง name@example.com",
+  "e.phone":"กรุณากรอกเบอร์โทรเป็นตัวเลข เช่น 081 234 5678","e.number":"กรุณากรอกเป็นตัวเลข ตั้งแต่ 1 ขึ้นไป",
+  "e.line":"LINE ID ต้องไม่มีเว้นวรรค และใช้ได้เฉพาะตัวอักษรภาษาอังกฤษ ตัวเลข จุด ขีด หรือขีดล่าง","e.name":"กรุณากรอกชื่อ",
+  "required":"จำเป็น","req.note":"จำเป็นต้องตอบ","e.pledge":"กรุณาเลือกให้ครบทุกข้อ","e.consent":"กรุณาเลือกช่องนี้ก่อนส่ง",
   "e.send":"ส่งใบสมัครไม่สำเร็จ คำตอบของคุณยังบันทึกอยู่ในเครื่องนี้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง",
 
   "done.title":"ได้รับใบสมัครแล้ว",
@@ -745,9 +745,9 @@ const STEPS = [
   {id:"you", fields:[
     {id:"brand",type:"text",req:true,ac:"organization",col:"Business name"},
     {id:"about",type:"textarea",req:true,short:true,col:"About"},
-    {id:"contact",type:"text",req:true,ac:"name",half:true,col:"Contact person"},
+    {id:"contact",type:"text",fmt:"name",req:true,ac:"name",half:true,col:"Contact person"},
     {id:"phone",type:"tel",req:true,ac:"tel",half:true,col:"Phone / WhatsApp"},
-    {id:"line",type:"text",half:true,col:"LINE ID"},
+    {id:"line",type:"text",fmt:"line",half:true,col:"LINE ID"},
     {id:"email",type:"email",ac:"email",half:true,col:"Email"},
     {id:"social",type:"text",half:true,col:"Social"},
     {id:"based",type:"text",req:true,half:true,col:"Based in"},
@@ -783,7 +783,7 @@ const STEPS = [
 const FIELDS = STEPS.flatMap(s => s.fields || []);
 const greenOff = () => (state.space && (state.green25 || []).includes("yes")) ? Math.round(CONFIG.fees[state.space] * CONFIG.greenDiscount) : 0;
 
-let state = {}, files = {photos:[], logo:[]}, cur = 0, maxReached = 0, lang = "en", sent = null, sending = false;
+let state = {}, files = {photos:[], logo:[]}, cur = 0, maxReached = 0, lang = "th", sent = null, sending = false;
 
 /* ───────────── Helpers ───────────── */
 const $ = id => document.getElementById(id);
@@ -826,8 +826,22 @@ function fieldError(f){
   if (!visible(f)) return null;
   if (f.req && !filled(f))
     return f.req === "all" ? (f.err || "e.pledge") : f.type === "checks" ? "e.atleast" : (f.type === "radio" || f.type === "tiles") ? "e.choose" : "e.required";
-  if (f.type === "email" && state.email && !/^\S+@\S+\.\S+$/.test(state.email.trim())) return "e.email";
+  const v = typeof state[f.id] === "string" ? state[f.id].trim() : "";
+  if (!v) return null;
+  if (f.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return "e.email";
+  if (f.type === "tel"){ const d = v.replace(/\D/g,"").length; if (d < 9 || d > 15) return "e.phone"; }
+  if (f.type === "number" && !(parseInt(v, 10) >= 1)) return "e.number";
+  if (f.fmt === "line" && !/^@?[A-Za-z0-9._-]{2,30}$/.test(v)) return "e.line";
+  if (f.fmt === "name" && !/\p{L}/u.test(v)) return "e.name";
   return null;
+}
+/* what each box will take as it is typed: phone and head-count are digits only, Thai numerals become 0-9 */
+const arabic = s => s.replace(/[๐-๙]/g, d => "๐๑๒๓๔๕๖๗๘๙".indexOf(d));
+function clean(f, v){
+  if (f.type === "tel") return arabic(v).replace(/[^\d+\- ]/g,"").replace(/^[ -]+/,"").replace(/ {2,}/g," ").replace(/(?!^)\+/g,"").slice(0, 20);
+  if (f.type === "number") return arabic(v).replace(/\D/g,"").replace(/^0+/,"").slice(0, 2);
+  if (f.type === "email" || f.fmt === "line") return v.replace(/\s/g,"");
+  return v;
 }
 function display(f, lg){
   const v = state[f.id];
@@ -867,8 +881,9 @@ function set(id, value){
 
 /* ───────────── Rendering fields ───────────── */
 function labelBits(f){
-  return [t("f."+f.id), !f.req && h("span",{class:"opt-tag"}, t("optional"))];
+  return f.req ? [t("f."+f.id), ...reqMark()] : [t("f."+f.id), h("span",{class:"opt-tag"}, t("optional"))];
 }
+function reqMark(){ return [h("span",{class:"req","aria-hidden":"true"},"*"), h("span",{class:"vh"}," ("+t("required")+")")]; }
 function errEl(f){ return h("p",{class:"err",id:"err-"+f.id,hidden:true}); }
 function hintEl(f){ return has("f."+f.id+".hint") ? h("p",{class:"hint",id:"hint-"+f.id}, t("f."+f.id+".hint")) : document.createTextNode(""); }
 
@@ -877,15 +892,19 @@ function renderField(f){
   const wrap = h("div",{class:"field"+(f.half ? " half" : ""),"data-f":f.id});
   if (["text","tel","email","number","textarea"].includes(f.type)){
     const input = h(f.type === "textarea" ? "textarea" : "input", {
-      id, name:f.id, type:f.type === "textarea" ? null : f.type, autocomplete:f.ac || "off",
+      id, name:f.id, type:f.type === "textarea" ? null : f.type === "number" ? "text" : f.type, autocomplete:f.ac || "off",
       placeholder:has("f."+f.id+".ph") ? t("f."+f.id+".ph") : null,
       inputmode:f.type === "tel" ? "tel" : f.type === "number" ? "numeric" : null,
-      min:f.type === "number" ? "1" : null, required:!!f.req,
+      pattern:f.type === "number" ? "[0-9]*" : null, required:!!f.req,
+      maxlength:f.type === "tel" ? "20" : f.type === "number" ? "2" : f.type === "textarea" ? "1200" : "120",
+      autocapitalize:(f.type === "email" || f.fmt === "line") ? "none" : null,
+      spellcheck:(f.type === "text" && !f.fmt) || f.type === "textarea" ? null : "false",
       style:f.short ? "min-height:80px" : null,
       "aria-describedby":(has("f."+f.id+".hint") ? "hint-"+f.id+" " : "")+"err-"+f.id
     });
     input.value = state[f.id] || "";
-    input.addEventListener("input", () => set(f.id, input.value));
+    input.addEventListener("input", () => { const c = clean(f, input.value); if (c !== input.value) input.value = c; set(f.id, c); });
+    input.addEventListener("blur", () => { if (filled(f)) showErr(f, fieldError(f)); });
     wrap.append(h("label",{for:id}, labelBits(f)), hintEl(f), input, errEl(f));
     return wrap;
   }
@@ -994,6 +1013,7 @@ function renderStep(){
   if (has("s."+step.id+".intro")) host.append(h("p",{class:"step-intro"}, t("s."+step.id+".intro")));
   if (step.id === "review") host.append(renderReview());
   else {
+    host.append(h("p",{class:"req-note"}, h("span",{class:"req","aria-hidden":"true"},"*"), " "+t("req.note")));
     const grid = h("div",{class:"fields",style:"margin-top:20px"});
     step.fields.forEach(f => grid.append(renderField(f)));
     host.append(grid);
@@ -1032,7 +1052,7 @@ function renderReview(){
   cb.addEventListener("change", () => { state.consent = cb.checked; if (cb.checked) showErr({id:"consent"}, null); saveDraft(); });
   box.append(h("div",{class:"field","data-f":"consent"},
     h("div",{class:"opts stack"}, h("label",{class:"opt"}, cb,
-      h("span",{class:"chip"}, h("span",{class:"mark sq","aria-hidden":"true"}), h("span",null, t("f.consent"))))),
+      h("span",{class:"chip"}, h("span",{class:"mark sq","aria-hidden":"true"}), h("span",null, t("f.consent"), reqMark())))),
     h("p",{class:"err",id:"err-consent",hidden:true})));
   if (!CONFIG.endpoint) box.append(h("p",{class:"note"}, t("preview.note")));
   return box;
@@ -1179,7 +1199,6 @@ function renderStatic(){
   $("motto").replaceChildren(...t("hero.motto").split(" · ").map(x => h("span",null,x)));
   $("lang-en").setAttribute("aria-pressed", String(lang === "en"));
   $("lang-th").setAttribute("aria-pressed", String(lang === "th"));
-  motionLabel();
   $("looking-list").replaceChildren(...Object.keys(CAT).filter(k => k !== "other").map(k =>
     h("li",null, ic(CAT[k].ic), t("o.category."+k))));
   $("fact-stalls").replaceChildren(...Object.keys(CONFIG.fees).map(k => h("span",{style:"display:block"}, t("o.space."+k) + " · " + baht(CONFIG.fees[k]))), h("small",null, t("fact.stall.s")));
@@ -1192,13 +1211,13 @@ function renderAll(){
   else { $("nav").style.display = ""; renderStep(); }
   updateStall();
 }
-function setLang(l){ if (l === lang) return; lang = l; renderAll(); saveDraft(); }
+function setLang(l){ if (l === lang) return; lang = l; try { localStorage.setItem(CONFIG.storageKey + "-lang", l); } catch (e) {} renderAll(); saveDraft(); }
 
 /* ───────────── Start ───────────── */
 function start(saved){
   const d = (saved && saved.state) ? saved : loadDraft();
-  if (d){ state = d.state || {}; maxReached = Math.min(d.maxReached || 0, STEPS.length - 1); cur = Math.min(d.cur || 0, maxReached); lang = d.lang === "th" ? "th" : "en"; }
-  else if ((navigator.language || "").toLowerCase().startsWith("th")) lang = "th";
+  if (d){ state = d.state || {}; maxReached = Math.min(d.maxReached || 0, STEPS.length - 1); cur = Math.min(d.cur || 0, maxReached); lang = d.lang === "en" ? "en" : "th"; }
+  else { try { if (localStorage.getItem(CONFIG.storageKey + "-lang") === "en") lang = "en"; } catch (e) {} }   // Thai unless they chose English before
   if (state.space && !(state.space in CONFIG.fees)) delete state.space;
   document.querySelectorAll("[data-ic]").forEach(el => { el.innerHTML = ICONS[el.dataset.ic] || ""; el.setAttribute("aria-hidden","true"); });
   $("lang-en").addEventListener("click", () => setLang("en"));
@@ -1211,15 +1230,8 @@ function start(saved){
   if (d && Object.keys(state).length) $("draft-status").textContent = t("draft.saved");
 }
 /* ───────────── Background motion ───────────── */
-const MOTION_KEY = "krw27-motion";
-function motionLabel(){ $("motion-toggle").setAttribute("aria-label", t(document.documentElement.classList.contains("still") ? "motion.play" : "motion.pause")); }
 (function motion(){
   const root = document.documentElement, box = $("motes");
-  try { if (localStorage.getItem(MOTION_KEY) === "off") root.classList.add("still"); } catch (e) {}
-  $("motion-toggle").addEventListener("click", () => {
-    const off = root.classList.toggle("still"); motionLabel();
-    try { localStorage.setItem(MOTION_KEY, off ? "off" : "on"); } catch (e) {}
-  });
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   let seed = 2027; const r = () => (seed = seed * 16807 % 2147483647) / 2147483647;   // same scatter on every visit
   const n = innerWidth < 700 ? 44 : 84;
