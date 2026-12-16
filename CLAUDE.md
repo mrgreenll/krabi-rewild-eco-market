@@ -72,4 +72,8 @@ node tests/overlap.js "$PWD/vendor-form/index.html"
 node tests/sheet-script/harness.js "$PWD/back-office/Code.gs"
 ```
 
-Run all three before any change to the form or the script goes out.
+```bash
+node tests/fit.js "$PWD/vendor-form/index.html"
+```
+
+Run all four before any change to the form or the script goes out. The last one confirms the opening poster, button included, fits on one screen from small phones to wide desktops.

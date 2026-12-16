@@ -39,7 +39,11 @@ node tests/overlap.js "$PWD/vendor-form/index.html"
 node tests/sheet-script/harness.js "$PWD/back-office/Code.gs"
 ```
 
-All three must pass. If you change behaviour, extend the checks to cover it. Look at the form at phone width as well as desktop.
+```bash
+node tests/fit.js "$PWD/vendor-form/index.html"
+```
+
+All four must pass. If you change behaviour, extend the checks to cover it. Look at the form at phone width as well as desktop.
 
 ## Things you will be asked
 
