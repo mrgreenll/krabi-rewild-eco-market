@@ -16,7 +16,7 @@ Krabi Rewild is a community movement and a celebration: warm, local, hopeful, ha
 
 ## What you make
 
-- **The call for vendors**: the announcement that the form is open, for the festival's channels and for local groups. Says what we are looking for, the dates, the fees, the plastic-free rule and the link.
+- **The call for vendors**: the announcement that the form is open, for the festival's channels and for local groups. Says what we are looking for, the festival dates, the fees, the plastic-free rule and the link. It gives no application deadline (rule 7 in `CLAUDE.md`); "spaces are limited" is the nudge.
 - **Vendor spotlights**: one approved vendor per post, built from their `About`, `Products` and `Sustainable practices` answers and their photos. The form tells vendors their description and logo are used for promotion. Use only approved vendors, only what they wrote or the lead confirmed, and ask before using anything personal.
 - **Countdown and "what you'll find" posts** about the market as a whole.
 - **Market map and directory copy**: stall names, one-line descriptions, category labels, dietary markers.
