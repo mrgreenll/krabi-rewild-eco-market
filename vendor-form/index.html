@@ -1216,8 +1216,10 @@ function setLang(l){ if (l === lang) return; lang = l; try { localStorage.setIte
 /* ───────────── Start ───────────── */
 function start(saved){
   const d = (saved && saved.state) ? saved : loadDraft();
-  if (d){ state = d.state || {}; maxReached = Math.min(d.maxReached || 0, STEPS.length - 1); cur = Math.min(d.cur || 0, maxReached); lang = d.lang === "en" ? "en" : "th"; }
-  else { try { if (localStorage.getItem(CONFIG.storageKey + "-lang") === "en") lang = "en"; } catch (e) {} }   // Thai unless they chose English before
+  if (d){ state = d.state || {}; maxReached = Math.min(d.maxReached || 0, STEPS.length - 1); cur = Math.min(d.cur || 0, maxReached); }
+  /* Thai unless they pressed EN themselves. A saved draft's language is not trusted: older drafts recorded English without anyone choosing it */
+  if (saved && saved.state) lang = saved.lang === "en" ? "en" : "th";
+  else { try { if (localStorage.getItem(CONFIG.storageKey + "-lang") === "en") lang = "en"; } catch (e) {} }
   if (state.space && !(state.space in CONFIG.fees)) delete state.space;
   document.querySelectorAll("[data-ic]").forEach(el => { el.innerHTML = ICONS[el.dataset.ic] || ""; el.setAttribute("aria-hidden","true"); });
   $("lang-en").addEventListener("click", () => setLang("en"));

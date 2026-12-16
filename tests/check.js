@@ -24,7 +24,15 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVR
   // a first visit opens in Thai, whatever the browser's language; the rest of this run reads the English wording
   const defaultLang = await p.evaluate(() => document.documentElement.lang + ' / ' + document.querySelector('#hero-cta').innerText.trim());
   const pauseButton = await p.locator('#motion-toggle').count();
+  // a draft left by the older form says English without anyone having chosen it: still Thai
+  await p.evaluate(() => localStorage.setItem(CONFIG.storageKey, JSON.stringify({ v: 2, state: { brand: 'Old draft' }, cur: 0, maxReached: 0, lang: 'en' })));
+  await p.reload(); await p.waitForTimeout(600);
+  const oldDraftLang = await p.evaluate(() => document.documentElement.lang + ' / kept answer: ' + document.querySelector('#f-brand').value);
+  await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(600);
   await p.click('#lang-en'); await p.waitForTimeout(300);
+  await p.fill('#f-brand', 'x'); await p.waitForTimeout(700); await p.reload(); await p.waitForTimeout(600);
+  const chosenEnglishStays = await p.evaluate(() => document.documentElement.lang);
+  await p.fill('#f-brand', '');
   await p.screenshot({ path: out + '1-top.png', fullPage: true });
   // empty continue shows errors
   await p.click('#btn-next');
@@ -95,6 +103,6 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVR
   await m.screenshot({ path: out + '5-mobile-th.png', fullPage: true });
   const overflow = await m.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   const fonts = await p.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family).filter((v, i, a) => a.indexOf(v) === i));
-  console.log(JSON.stringify({ defaultLang, pauseButton, fmt, sendError, draftKeptAfterFail, draftClearedAfterSend, posts: posts.length, postedRef: posted.ref, postedPhotos: (posted.photos || []).length, postedKeys: Object.keys(posted), feesNoBadge, fees, nPhotos, errCount, appliancesShown, pledgeErr, consentErr, doneText, row: JSON.parse(row), restored, stepAfterReload, overflow, fonts, errors }, null, 1));
+  console.log(JSON.stringify({ defaultLang, oldDraftLang, chosenEnglishStays, pauseButton, fmt, sendError, draftKeptAfterFail, draftClearedAfterSend, posts: posts.length, postedRef: posted.ref, postedPhotos: (posted.photos || []).length, postedKeys: Object.keys(posted), feesNoBadge, fees, nPhotos, errCount, appliancesShown, pledgeErr, consentErr, doneText, row: JSON.parse(row), restored, stepAfterReload, overflow, fonts, errors }, null, 1));
   await b.close();
 })();
