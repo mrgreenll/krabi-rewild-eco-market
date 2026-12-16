@@ -11,7 +11,6 @@ This repository runs the Eco Market at the Krabi Rewild festival. It holds the v
 - **Green deposit:** 500 THB, returned after the festival when the guidelines are met.
 - **The five promises every vendor makes:** no single-use plastic; compostable or reusable packaging only; sort waste and compost food scraps on site; pay the green deposit; sell only the items approved from the application.
 - **Categories:** Food, Drinks, Desserts and bakes, Wellness and body care, Arts and crafts, Clothing and textiles, Plants and farm produce, Something else.
-
 - **Past vendors:** everyone who took part in earlier years is in the lead's vendor group chat and hears about the festival there. The team does not scout them or draft invitations for them unless the lead asks.
 
 The form (`vendor-form/index.html`, `CONFIG` block) is the source of truth for fees and rules. If this page and the form disagree, the form wins and this page gets fixed.
