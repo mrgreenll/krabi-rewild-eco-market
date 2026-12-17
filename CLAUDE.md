@@ -19,6 +19,7 @@ The form (`vendor-form/index.html`, `CONFIG` block) is the source of truth for f
 
 | What | Where |
 |---|---|
+| The live vendor form | https://vendors.krabirewild.com (published from `vendor-form/` on every push to `main`) |
 | Applications, statuses, payments | Google Sheet **"Eco Market 2027 – Vendor applications"**, tabs `Applications` and `Dashboard` |
 | Team working tabs | Same sheet: `Leads` (scouting, new vendors only), `Scorecard` (fit scores), `Budget` (money in and out), `Booth plan` (site), `Green audit` (on-site checks). Each is created by its owner on first use. |
 | Vendor logos and photos | Drive folder **"Krabi Rewild Eco Market 2027 - vendor photos"** |
