@@ -10,7 +10,7 @@ The dates below are a **proposal** worked back from the festival. None is confir
 
 | Phase | Proposed window | Done when | Mostly |
 |---|---|---|---|
-| 1. Set the frame | by Mon 4 Jan | Capacity, category mix and payment method are decided | Lead, Sage, Banyan, Tally |
+| 1. Set the frame | by Mon 4 Jan | Capacity, category mix and payment rules are adopted (done 23 Dec); the ground, the free booths and the payment account are confirmed | Lead, Sage, Banyan, Tally |
 | 2. Open the doors | by Mon 4 Jan | The form is linked from the festival site and the call for vendors is out | Reed, Coral, Mali |
 | 3. Scout and invite | now to Fri 12 Feb | Leads list covers every category; each strong lead has been invited once and followed up once | Fern, Mali |
 | 4. Review in batches | weekly, to Fri 19 Feb | Every application has a score and a decision within 7 days of arriving | Sage, Moss, Mali |
@@ -25,21 +25,23 @@ The dates below are a **proposal** worked back from the festival. None is confir
 ## Decided
 
 - **Application deadline: Sunday 14 February 2027, internal only.** The team works towards it; vendors and the public are never given it. The form stays open so late vendors the lead wants can still be added.
+- **Capacity, target mix, payment, refunds and deposit scoring** were adopted on 23 December 2026. The numbers and rules are in the Google Doc "Eco Market 2027 working plan" in Drive, not here.
+- **Theme:** "Home Grown".
 
 ## Open decisions
 
 These block good work. The team should raise them until they are answered, then move the answer into `CLAUDE.md` or the relevant agent file and delete the line here.
 
-- [ ] **Capacity:** how many 2 × 2 m and 4 × 3 m stalls fit the 2027 site?
-- [ ] **Target mix:** how many stalls per category? Any cap on food?
-- [ ] **Payment:** which account or QR vendors pay to, the due date, and what counts as proof.
-- [ ] **Refund policy** if a vendor cancels, and if the festival does.
-- [ ] **2025 green badge list:** where is it, so discount claims can be checked?
-- [ ] **Green deposit:** exactly what loses a vendor the deposit, and who decides on the day.
+- [ ] **The ground:** is the 2027 market on the same ground as 2025? The adopted capacity depends on it.
+- [ ] **Free booths:** how many go to sponsors, partners and the host, at what size, and do they pay the green deposit?
+- [ ] **Payment account:** which account or QR vendors pay to.
+- [ ] **Food elsewhere:** is the Eco Market the only place to buy a meal on site? The food cap depends on it.
+- [ ] **Returning food vendors:** do they keep their place or compete on score?
+- [ ] **2025 green badge list:** a candidate has been found in Drive ("Vendor Monitoring_Final"). Is it the official list?
+- [ ] **Green deposit:** who decides on the day, and where kept deposits go.
 - [ ] **Power:** what supply the site has, per-stall limit, and whether power costs extra.
 - [ ] **Cooking:** are gas and charcoal both allowed, and where on site?
 - [ ] **What the organiser provides:** tent, table, chairs, lights, or bare ground?
 - [ ] **Trading hours** and load-in and load-out windows.
 - [ ] **Who else is on the team** on the ground, and who vendors call on the day.
-- [ ] **2027 festival theme**, if there is one beyond the standing motto.
 - [ ] **Who signs off** vendor decisions: the lead alone, or with the festival committee?
