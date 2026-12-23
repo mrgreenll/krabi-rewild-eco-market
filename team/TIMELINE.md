@@ -26,10 +26,10 @@ The dates below are a **proposal** worked back from the festival. None is confir
 
 - **Application deadline: Sunday 14 February 2027, internal only.** The team works towards it; vendors and the public are never given it. The form stays open so late vendors the lead wants can still be added.
 - **Capacity, target mix, payment, refunds and deposit scoring** were adopted on 23 December 2026. The numbers and rules are in the Google Doc "Eco Market 2027 working plan" in Drive, not here.
-- **Theme:** "Home Grown".
 - **The ground:** the 2027 market is on the same ground as 2025, so the adopted capacity stands.
 - **Food:** the Eco Market is the only place to buy a meal on site, so the adopted food cap stands.
 - **Sponsor booths** are free of charge; the terms are in the working plan.
+- **2027 festival theme: "Home Grown".** What it means for the market is in `CLAUDE.md`.
 
 ## Open decisions
 

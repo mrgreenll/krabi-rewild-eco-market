@@ -5,8 +5,8 @@ This repository runs the Eco Market at the Krabi Rewild festival. It holds the v
 ## The market in one screen
 
 - **When and where:** Friday 26 to Sunday 28 March 2027, Spirit Mountain, Ao Nang, Krabi. Every stall stays all three days.
-- **2027 theme:** "Home Grown". Local people take centre stage: the makers, growers, cooks and community projects of Krabi, and the knowledge behind them.
 - **Festival motto:** Honouring culture · Celebrating nature · Uniting people. Rewild is a community-powered movement for a regenerative Krabi: local people, small businesses and conservation work, made fun and accessible.
+- **2027 theme: "Home Grown".** Personal, thoughtful, made by real people and rooted in Krabi. What grows can be a garden or a forest, but also an idea, a project, a person or a community. Krabi's own people and projects come first, telling their own stories. Let it guide who is scouted, how applications are weighed and which vendor stories are told.
 - **What the market is for:** local, organic, handmade and upcycled goods, and the people who make them. Zero waste and plastic free.
 - **Stalls:** 2 × 2 m at 1,200 THB, 4 × 3 m at 2,000 THB. Vendors who earned the 2025 green badge get 10% off.
 - **Green deposit:** 500 THB, returned after the festival when the guidelines are met.
