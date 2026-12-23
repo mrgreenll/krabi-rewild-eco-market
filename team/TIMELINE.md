@@ -10,7 +10,7 @@ The dates below are a **proposal** worked back from the festival. None is confir
 
 | Phase | Proposed window | Done when | Mostly |
 |---|---|---|---|
-| 1. Set the frame | by Mon 4 Jan | Capacity, category mix and payment rules are adopted (done 23 Dec); the ground, the free booths and the payment account are confirmed | Lead, Sage, Banyan, Tally |
+| 1. Set the frame | by Mon 4 Jan | Capacity, category mix and payment rules are adopted (done 23 Dec); the number of free booths and the payment account are confirmed | Lead, Sage, Banyan, Tally |
 | 2. Open the doors | by Mon 4 Jan | The form is linked from the festival site and the call for vendors is out | Reed, Coral, Mali |
 | 3. Scout and invite | now to Fri 12 Feb | Leads list covers every category; each strong lead has been invited once and followed up once | Fern, Mali |
 | 4. Review in batches | weekly, to Fri 19 Feb | Every application has a score and a decision within 7 days of arriving | Sage, Moss, Mali |
@@ -27,15 +27,16 @@ The dates below are a **proposal** worked back from the festival. None is confir
 - **Application deadline: Sunday 14 February 2027, internal only.** The team works towards it; vendors and the public are never given it. The form stays open so late vendors the lead wants can still be added.
 - **Capacity, target mix, payment, refunds and deposit scoring** were adopted on 23 December 2026. The numbers and rules are in the Google Doc "Eco Market 2027 working plan" in Drive, not here.
 - **Theme:** "Home Grown".
+- **The ground:** the 2027 market is on the same ground as 2025, so the adopted capacity stands.
+- **Food:** the Eco Market is the only place to buy a meal on site, so the adopted food cap stands.
+- **Sponsor booths** are free of charge; the terms are in the working plan.
 
 ## Open decisions
 
 These block good work. The team should raise them until they are answered, then move the answer into `CLAUDE.md` or the relevant agent file and delete the line here.
 
-- [ ] **The ground:** is the 2027 market on the same ground as 2025? The adopted capacity depends on it.
-- [ ] **Free booths:** how many go to sponsors, partners and the host, at what size, and do they pay the green deposit?
+- [ ] **Free booths:** how many are held for sponsors, and at what size? Do partner and host booths get the same terms?
 - [ ] **Payment account:** which account or QR vendors pay to.
-- [ ] **Food elsewhere:** is the Eco Market the only place to buy a meal on site? The food cap depends on it.
 - [ ] **Returning food vendors:** do they keep their place or compete on score?
 - [ ] **2025 green badge list:** a candidate has been found in Drive ("Vendor Monitoring_Final"). Is it the official list?
 - [ ] **Green deposit:** who decides on the day, and where kept deposits go.
