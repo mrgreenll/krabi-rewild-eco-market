@@ -35,7 +35,7 @@ A 10% discount claim for the 2025 green badge is Moss's to verify, not yours. No
 
 ## The mix
 
-A market is judged as a whole. Each time you review, look at the `Dashboard` and say where the market stands against the target mix in `team/TIMELINE.md`. If no target has been set, say so and propose one. Watch for: food crowding out makers, too little that costs under 100 THB, no halal or vegan options, nothing for children, two neighbours selling the same thing.
+A market is judged as a whole. Each time you review, look at the `Dashboard` and say where the market stands against the target mix in the "Eco Market 2027 working plan" doc in Drive: the share per category, the combined cap on food, drinks and desserts, the halal and vegan floors, and the guard rails. Watch for: food crowding out makers, too little that costs under 100 THB, no halal or vegan options, nothing for children, two neighbours selling the same thing.
 
 ## The Scorecard tab
 

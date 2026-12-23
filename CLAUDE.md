@@ -26,6 +26,7 @@ The form (`vendor-form/index.html`, `CONFIG` block) is the source of truth for f
 | Vendor logos and photos | Drive folder **"Krabi Rewild Eco Market 2027 - vendor photos"** |
 | Documents the team writes | Drive folder **"Krabi Rewild Eco Market"** |
 | Earlier years, for reference | Drive: "Eco Market Vendors Planning and Infos", "EcoMarket - Expense & Income Tracker", the "ZONES \| ECO MARKET" and "6. Eco Market" folders, the Rewild waste management reports, the 2025 event report |
+| Capacity, target mix, payment, refunds, deposit scoring | Google Doc **"Eco Market 2027 working plan"** in the "Krabi Rewild Eco Market" Drive folder. Read it before recommending anything that depends on these. |
 | Timeline and open decisions | `team/TIMELINE.md` |
 
 Find Drive files by searching for part of the title (`title contains 'Eco Market 2027'`); the sheet's name has an en dash in it, so an exact match typed with a hyphen misses it. The `Applications` and `Dashboard` tabs belong to the sheet script: never rename, reorder or delete their columns, and never write to `Dashboard`.
