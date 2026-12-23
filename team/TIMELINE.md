@@ -25,6 +25,7 @@ The dates below are a **proposal** worked back from the festival. None is confir
 ## Decided
 
 - **Application deadline: Sunday 14 February 2027, internal only.** The team works towards it; vendors and the public are never given it. The form stays open so late vendors the lead wants can still be added.
+- **2027 festival theme: "Home Grown".** What it means for the market is in `CLAUDE.md`.
 
 ## Open decisions
 
@@ -41,5 +42,4 @@ These block good work. The team should raise them until they are answered, then 
 - [ ] **What the organiser provides:** tent, table, chairs, lights, or bare ground?
 - [ ] **Trading hours** and load-in and load-out windows.
 - [ ] **Who else is on the team** on the ground, and who vendors call on the day.
-- [ ] **2027 festival theme**, if there is one beyond the standing motto.
 - [ ] **Who signs off** vendor decisions: the lead alone, or with the festival committee?
