@@ -6,6 +6,7 @@ This repository runs the Eco Market at the Krabi Rewild festival. It holds the v
 
 - **When and where:** Friday 26 to Sunday 28 March 2027, Spirit Mountain, Ao Nang, Krabi. Every stall stays all three days.
 - **Festival motto:** Honouring culture · Celebrating nature · Uniting people. Rewild is a community-powered movement for a regenerative Krabi: local people, small businesses and conservation work, made fun and accessible.
+- **2027 theme: "Home Grown".** Personal, thoughtful, made by real people and rooted in Krabi. What grows can be a garden or a forest, but also an idea, a project, a person or a community. Krabi's own people and projects come first, telling their own stories. Let it guide who is scouted, how applications are weighed and which vendor stories are told.
 - **What the market is for:** local, organic, handmade and upcycled goods, and the people who make them. Zero waste and plastic free.
 - **Stalls:** 2 × 2 m at 1,200 THB, 4 × 3 m at 2,000 THB. Vendors who earned the 2025 green badge get 10% off.
 - **Green deposit:** 500 THB, returned after the festival when the guidelines are met.
@@ -25,6 +26,7 @@ The form (`vendor-form/index.html`, `CONFIG` block) is the source of truth for f
 | Vendor logos and photos | Drive folder **"Krabi Rewild Eco Market 2027 - vendor photos"** |
 | Documents the team writes | Drive folder **"Krabi Rewild Eco Market"** |
 | Earlier years, for reference | Drive: "Eco Market Vendors Planning and Infos", "EcoMarket - Expense & Income Tracker", the "ZONES \| ECO MARKET" and "6. Eco Market" folders, the Rewild waste management reports, the 2025 event report |
+| Capacity, target mix, payment, refunds, deposit scoring | Google Doc **"Eco Market 2027 working plan"** in the "Krabi Rewild Eco Market" Drive folder. Read it before recommending anything that depends on these. |
 | Timeline and open decisions | `team/TIMELINE.md` |
 
 Find Drive files by searching for part of the title (`title contains 'Eco Market 2027'`); the sheet's name has an en dash in it, so an exact match typed with a hyphen misses it. The `Applications` and `Dashboard` tabs belong to the sheet script: never rename, reorder or delete their columns, and never write to `Dashboard`.

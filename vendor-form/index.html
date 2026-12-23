@@ -656,7 +656,7 @@ en: {
   "done.title":"Application received",
   "done.title.preview":"This is what vendors will see",
   "done.ref":"Your reference",
-  "done.body":"Thank you, {brand}. We read every application and will reply by {channel}.",
+  "done.body":"Thank you, {brand}. We read every application and will be in touch.",
   "done.preview":"Preview mode: the form is not connected yet, so nothing was sent.",
   "done.walled":"Nothing was sent. This preview page is not allowed to connect to the outside, so it cannot reach the organisers. On the public form, your application goes straight to them.",
   "done.copy":"Copy my answers","done.copied":"Copied","done.copyfail":"Copying is blocked here. Select the text on the review step instead.",
@@ -773,7 +773,7 @@ th: {
   "done.title":"ได้รับใบสมัครแล้ว",
   "done.title.preview":"ร้านค้าจะเห็นหน้านี้หลังส่งใบสมัคร",
   "done.ref":"รหัสอ้างอิงของคุณ",
-  "done.body":"ขอบคุณ {brand} ทีมงานอ่านทุกใบสมัคร และจะติดต่อกลับทาง {channel}",
+  "done.body":"ขอบคุณ {brand} ทีมงานอ่านทุกใบสมัคร และจะติดต่อกลับ",
   "done.preview":"โหมดตัวอย่าง แบบฟอร์มยังไม่ได้เชื่อมต่อ จึงยังไม่มีการส่งข้อมูล",
   "done.walled":"ยังไม่มีการส่งข้อมูล หน้าตัวอย่างนี้ไม่ได้รับอนุญาตให้เชื่อมต่อภายนอก จึงส่งถึงทีมงานไม่ได้ เมื่อใช้แบบฟอร์มจริง ใบสมัครจะถูกส่งถึงทีมงานโดยตรง",
   "done.copy":"คัดลอกคำตอบของฉัน","done.copied":"คัดลอกแล้ว","done.copyfail":"คัดลอกไม่ได้ในหน้านี้ กรุณาเลือกข้อความจากหน้าตรวจสอบแทน",
@@ -1195,7 +1195,7 @@ function renderDone(){
     h("h3",{id:"step-title",tabindex:"-1"}, t(sent.preview ? "done.title.preview" : "done.title")),
     sent.preview && h("p",{class:"preview-note"}, t(sent.preview === "walled" ? "done.walled" : "done.preview")),
     h("div",{class:"ref"}, h("small",null, t("done.ref")), h("b",null, sent.ref)),
-    h("p",null, t("done.body",{brand:state.brand || "", channel:display(FIELDS.find(f => f.id === "prefer"), lang)})),
+    h("p",null, t("done.body",{brand:state.brand || ""})),
     h("div",{class:"done-actions"},
       h("button",{type:"button",class:"btn btn-ghost",onclick:async () => {
         try { await navigator.clipboard.writeText(answersText()); copyMsg.textContent = t("done.copied"); }
