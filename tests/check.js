@@ -72,6 +72,7 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVR
   await p.locator('.apply-grid').screenshot({ path: out + '2-step3.png' });
   await p.click('#btn-next');
   // step 4
+  const step4 = { storyStar: await p.locator('[data-f="story"] .req').count(), demoField: await p.locator('#f-demo').count() };   // want 0 and 0
   await tick('#f-packaging-leaf'); await p.fill('#f-story', 'Local coconuts, no plastic, leftovers go to compost.');
   await p.click('#btn-next');
   const pledgeErr = await p.locator('#err-pledges').isVisible();
@@ -103,6 +104,6 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVR
   await m.screenshot({ path: out + '5-mobile-th.png', fullPage: true });
   const overflow = await m.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   const fonts = await p.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family).filter((v, i, a) => a.indexOf(v) === i));
-  console.log(JSON.stringify({ defaultLang, oldDraftLang, chosenEnglishStays, pauseButton, fmt, sendError, draftKeptAfterFail, draftClearedAfterSend, posts: posts.length, postedRef: posted.ref, postedPhotos: (posted.photos || []).length, postedKeys: Object.keys(posted), feesNoBadge, fees, nPhotos, errCount, appliancesShown, pledgeErr, consentErr, doneText, row: JSON.parse(row), restored, stepAfterReload, overflow, fonts, errors }, null, 1));
+  console.log(JSON.stringify({ step4, demoColumnSent: 'Demo or workshop' in (posted.row || {}), defaultLang, oldDraftLang, chosenEnglishStays, pauseButton, fmt, sendError, draftKeptAfterFail, draftClearedAfterSend, posts: posts.length, postedRef: posted.ref, postedPhotos: (posted.photos || []).length, postedKeys: Object.keys(posted), feesNoBadge, fees, nPhotos, errCount, appliancesShown, pledgeErr, consentErr, doneText, row: JSON.parse(row), restored, stepAfterReload, overflow, fonts, errors }, null, 1));
   await b.close();
 })();
