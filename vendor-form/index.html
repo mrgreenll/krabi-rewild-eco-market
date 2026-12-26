@@ -633,8 +633,6 @@ en: {
   "o.packaging.reuse":"Reusable cups or plates with a deposit","o.packaging.glass":"Glass jars or bottles","o.packaging.byo":"Customers bring their own",
   "f.story":"What sustainable practices does your business follow?",
   "f.story.hint":"Ingredients, materials, where things come from, what you do with leftovers.",
-  "f.demo":"Would you like to share a demo or mini-workshop?",
-  "f.demo.hint":"Eco-crafting, a tasting, how it is made. Tell us what you have in mind.",
   "f.pledges":"I promise that my stall will",
   "o.pledges.p1":"Use no single-use plastic: no bags, straws, cups, cutlery or styrofoam",
   "o.pledges.p2":"Use compostable or reusable packaging only",
@@ -750,8 +748,6 @@ th: {
   "o.packaging.reuse":"แก้วหรือจานใช้ซ้ำแบบมีค่ามัดจำ","o.packaging.glass":"ขวดหรือโหลแก้ว","o.packaging.byo":"ลูกค้านำภาชนะมาเอง",
   "f.story":"ร้านของคุณมีแนวทางด้านความยั่งยืนอย่างไรบ้าง",
   "f.story.hint":"วัตถุดิบ วัสดุ แหล่งที่มา และวิธีจัดการของเหลือ",
-  "f.demo":"อยากจัดสาธิตหรือเวิร์กช็อปเล็ก ๆ ไหม",
-  "f.demo.hint":"เช่น งานคราฟต์รักษ์โลก ชิมสินค้า หรือเล่าขั้นตอนการผลิต บอกไอเดียของคุณได้เลย",
   "f.pledges":"ฉันให้คำมั่นว่าร้านของฉันจะ",
   "o.pledges.p1":"ไม่ใช้พลาสติกแบบใช้ครั้งเดียวทิ้ง ทั้งถุง หลอด แก้ว ช้อนส้อม และโฟม",
   "o.pledges.p2":"ใช้เฉพาะบรรจุภัณฑ์ที่ย่อยสลายได้หรือใช้ซ้ำได้",
@@ -824,8 +820,7 @@ const STEPS = [
   ]},
   {id:"waste", fields:[
     {id:"packaging",type:"checks",req:true,stack:true,opts:["none","leaf","paper","bamboo","cloth","compost","reuse","glass","byo"],col:"Packaging"},
-    {id:"story",type:"textarea",req:true,col:"Sustainable practices"},
-    {id:"demo",type:"textarea",short:true,col:"Demo or workshop"},
+    {id:"story",type:"textarea",col:"Sustainable practices"},
     {id:"pledges",type:"checks",req:"all",stack:true,opts:["p1","p2","p3","p4","p5"],col:"Promise"}
   ]},
   {id:"review"}
