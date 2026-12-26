@@ -18,8 +18,10 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVR
     if (mode === 'fail') return r.abort('internetdisconnected');
     return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ ok: true, ref: 'KRW27-042' }) });
   });
-  // ticking a box can redraw the step and replace the input, so look the box up again before judging it
-  const tick = async sel => { for (let i = 0; i < 3; i++) { await p.click(sel, { force: true }); await p.waitForTimeout(120); if (await p.isChecked(sel)) return; } throw new Error('could not tick ' + sel); };
+  // The page scrolls smoothly (to the first unanswered box after an empty Continue, and to the top of each new step).
+  // A forced click skips Playwright's wait for the box to stop moving, so it lands wherever the box was a moment ago.
+  // Never force: check() waits for the scroll to finish, confirms the box itself takes the click, and fails if it does not end up ticked.
+  const tick = sel => p.check(sel);
   await p.goto(url); await p.waitForTimeout(1500);
   // a first visit opens in Thai, whatever the browser's language; the rest of this run reads the English wording
   const defaultLang = await p.evaluate(() => document.documentElement.lang + ' / ' + document.querySelector('#hero-cta').innerText.trim());
@@ -66,7 +68,7 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVR
   await tick('#f-days-all');
   await p.type('#f-staff', 'two 0x2.5'); fmt.staffKeepsDigitsOnly = await p.inputValue('#f-staff'); fmt.staffKeyboard = await p.getAttribute('#f-staff', 'inputmode');
   await tick('#f-space-s43'); await p.fill('#f-staff', '2');
-  const feesNoBadge = await p.locator('#stall-fees').innerText(); await tick('#f-green25-yes'); await p.click('#f-power-appliances', { force: true });   /* choosing this redraws the step, so the old radio is replaced */
+  const feesNoBadge = await p.locator('#stall-fees').innerText(); await tick('#f-green25-yes'); await tick('#f-power-appliances');   /* choosing this shows the appliances box */
   const appliancesShown = await p.locator('[data-f="appliances"]').isVisible();
   await p.fill('#f-appliances', 'Electric griddle 1200 W'); await tick('#f-cooking-electric');
   await p.locator('.apply-grid').screenshot({ path: out + '2-step3.png' });

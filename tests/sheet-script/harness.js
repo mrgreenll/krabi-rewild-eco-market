@@ -96,5 +96,8 @@ const E={ 'Received':n(()=>true), 'New, waiting for your review':[rows.filter(x=
  'Food stalls with halal options':n(x=>x.r.Dietary.includes('Halal')), 'Food stalls with vegan options':n(x=>x.r.Dietary.includes('Vegan')) };
 E['Stall fees still to collect']=[E['Stall fees due'][0]-E['Stall fees paid'][0],E['Stall fees due'][1]-E['Stall fees paid'][1]];
 out.expected=E;
-fs.writeFileSync('out.json', JSON.stringify(out));
+// kept out of the repository folder so it cannot be committed by accident; calc.py reads it from the same place
+const outFile = require('path').join(process.env.SHEET_CHECK_DIR || require('os').tmpdir(), 'eco-market-sheet-check.json');
+fs.writeFileSync(outFile, JSON.stringify(out));
 out.steps.forEach(s=>console.log(s[0]+': '+s[1]));
+console.log('full result saved to ' + outFile);
