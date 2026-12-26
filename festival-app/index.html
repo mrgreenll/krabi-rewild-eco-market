@@ -260,6 +260,10 @@ html[lang="th"] .days small{letter-spacing:0;font-size:.82rem}
 .tabs .ic{width:40px;height:30px;padding:4px 9px;border-radius:999px}
 .tabs a[aria-current="page"]{color:var(--red-deep)}
 .tabs a[aria-current="page"] .ic{background:var(--butter);color:var(--ink)}
+/* "a newer copy of the guide has arrived" */
+.fresh{position:fixed;z-index:41;left:50%;translate:-50% 0;bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 14px);width:min(calc(100% - 24px),calc(var(--col) - 24px));background:var(--ink);color:var(--cream);border-radius:16px;padding:8px 8px 8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.86rem;font-weight:600;box-shadow:0 8px 24px rgba(33,28,23,.3)}
+.fresh[hidden]{display:none}
+.fresh button{flex:none;border:0;border-radius:999px;background:var(--butter);color:var(--ink);font:inherit;font-weight:700;padding:8px 14px;min-height:40px}
 
 /* bottom sheet */
 dialog.sheet{border:0;padding:0;margin:auto auto 0;width:min(100%,var(--col));max-width:var(--col);max-height:88vh;max-height:88dvh;border-radius:28px 28px 0 0;background:var(--sheet);color:var(--ink);overflow:auto}
@@ -292,6 +296,7 @@ html[lang="th"] .sh-body h3{letter-spacing:.02em;font-size:.88rem}
   <div id="preview"></div>
   <main id="main"></main>
   <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  <div class="fresh" id="fresh" role="status" hidden><span id="fresh-t"></span><button type="button" id="fresh-b"></button></div>
 </div>
 <dialog class="sheet" id="sheet" aria-labelledby="sheet-title"></dialog>
 
@@ -335,6 +340,7 @@ var T = {
     there_h: 'Getting there', tickets_h: 'Tickets', tickets_btn: 'Get your pass', bring_h: 'What to bring', zero_h: 'A zero-waste festival',
     install_h: 'Keep this guide on your phone', install_p: 'iPhone: tap Share, then “Add to Home Screen”. Android: open the browser menu and tap “Add to Home screen”. It then opens like an app and keeps working when the signal drops.',
     news_h: 'Programme news', news_p: 'Changes and announcements are posted on the ReWild Facebook and Instagram pages.',
+    fresh: 'This guide has been updated', refresh: 'Show the latest',
     preview: 'Preview', preview_note: 'Example programme, not the real one', real: 'Real date', close: 'Close', example: 'Example',
     type_music: 'Music & performance', type_talk: 'Talk', type_workshop: 'Workshop', type_wellness: 'Wellness', type_film: 'Film', type_tour: 'Tour', type_other: 'Activity'
   },
@@ -363,6 +369,7 @@ var T = {
     there_h: 'การเดินทาง', tickets_h: 'บัตรเข้างาน', tickets_btn: 'ซื้อบัตร', bring_h: 'สิ่งที่ควรเตรียม', zero_h: 'เทศกาล Zero Waste',
     install_h: 'เก็บไกด์นี้ไว้ในมือถือ', install_p: 'iPhone: แตะ แชร์ แล้วเลือก “เพิ่มไปยังหน้าจอโฮม” Android: เปิดเมนูของเบราว์เซอร์ แล้วเลือก “เพิ่มไปยังหน้าจอหลัก” จากนั้นจะเปิดได้เหมือนแอป และยังใช้งานได้แม้สัญญาณไม่ดี',
     news_h: 'ข่าวสารโปรแกรม', news_p: 'ติดตามการเปลี่ยนแปลงและประกาศต่าง ๆ ได้ทาง Facebook และ Instagram ของ ReWild',
+    fresh: 'ไกด์นี้มีการอัปเดต', refresh: 'ดูล่าสุด',
     preview: 'ตัวอย่าง', preview_note: 'โปรแกรมสมมติ ยังไม่ใช่ของจริง', real: 'วันจริง', close: 'ปิด', example: 'ตัวอย่าง',
     type_music: 'ดนตรีและการแสดง', type_talk: 'เวทีพูดคุย', type_workshop: 'เวิร์กช็อป', type_wellness: 'สุขภาวะ', type_film: 'ภาพยนตร์', type_tour: 'ทัวร์', type_other: 'กิจกรรม'
   }
@@ -436,12 +443,41 @@ var ITEMS = [];
 function norm(it) {
   var s = toMin(it.start), e = toMin(it.end); if (isNaN(e)) e = s + 60;
   var o = { day: +it.day, start: hhmm(s), end: hhmm(e), s: s, e: e, zone: it.zone, spot: it.spot || '', type: it.type || 'other', title: it.title || {}, by: it.by || '', note: it.note || '' };
-  o.id = [o.day, o.start, o.zone, (typeof o.title === 'string' ? o.title : o.title.en || o.title.th || '')].join('|').toLowerCase().replace(/[^a-z0-9|ก-๙]+/g, '-');
+  /* A session is known by its ID when the programme gives it one, and by day|start|zone|title when it does not. */
+  o.auto = [o.day, o.start, o.zone, (typeof o.title === 'string' ? o.title : o.title.en || o.title.th || '')].join('|').toLowerCase().replace(/[^a-z0-9|ก-๙]+/g, '-');
+  o.id = String(it.id == null ? '' : it.id).trim().toLowerCase().replace(/[^a-z0-9ก-๙]+/g, '-').replace(/^-|-$/g, '') || o.auto;
   return o;
 }
 function setItems(list) {
+  var seen = {};
   ITEMS = list.filter(function (i) { return i.day >= 1 && i.day <= F.days.length && !isNaN(toMin(i.start)) && i.zone; }).map(norm)
     .sort(function (a, b) { return a.day - b.day || a.s - b.s || a.e - b.e; });
+  ITEMS.forEach(function (i) { if (seen[i.id]) i.id = i.auto; seen[i.id] = 1; });   // the same ID typed twice: the second one goes without
+  rebind();
+}
+/* My plan lives on this phone as a list of session IDs. When the programme changes under it, a saved
+   session is found again: by its new fixed ID, or, without one, as the one session on the same day
+   that still matches on two of start time, zone and title. Anything not found is kept, not dropped,
+   in case it comes back. */
+function parts(a) { var p = String(a || '').split('|'); return p.length < 4 ? null : [p[0], p[1], p[2], p.slice(3).join('|')]; }
+function rebind() {
+  if (!ITEMS.length || !S.saved.length) return;
+  var byId = {}, was = store.get('savedWas', {}), moved = false;
+  ITEMS.forEach(function (i) { byId[i.id] = i; });
+  var next = S.saved.map(function (id) {
+    if (byId[id]) return id;
+    var old = parts(was[id] || id), hit = ITEMS.filter(function (i) { return i.auto === (was[id] || id); });
+    if (!hit.length && old) hit = ITEMS.filter(function (i) {
+      var p = parts(i.auto); if (p[0] !== old[0] || S.saved.indexOf(i.id) >= 0) return false;
+      return (p[1] === old[1]) + (p[2] === old[2]) + (p[3] === old[3]) >= 2;
+    });
+    if (hit.length !== 1) return id;
+    moved = true; return hit[0].id;
+  });
+  next = next.filter(function (id, n) { return next.indexOf(id) === n; });
+  var keep = {}; next.forEach(function (id) { keep[id] = byId[id] ? byId[id].auto : (was[id] || id); });
+  if (moved) { S.saved = next; store.set('saved', next); }
+  if (moved || JSON.stringify(keep) !== JSON.stringify(was)) store.set('savedWas', keep);
 }
 function status(it, c) {
   if (c.phase !== 'on') return c.phase === 'post' ? 'past' : 'later';
@@ -470,7 +506,7 @@ var TYPES = { music: 'music', performance: 'music', show: 'music', dance: 'music
 function rowsToItems(rows) {
   if (!rows.length) return [];
   var head = rows[0].map(key), col = function (n) { return head.indexOf(n); };
-  var c = { day: col('day'), start: col('start'), end: col('end'), zone: col('zone'), spot: col('spot'), type: col('type'), en: col('titleen'), th: col('titleth'), by: col('with'), nen: col('noteen'), nth: col('noteth'), hide: col('hide') };
+  var c = { id: col('id'), day: col('day'), start: col('start'), end: col('end'), zone: col('zone'), spot: col('spot'), type: col('type'), en: col('titleen'), th: col('titleth'), by: col('with'), nen: col('noteen'), nth: col('noteth'), hide: col('hide') };
   if (c.en < 0) c.en = col('title');
   var out = [];
   rows.slice(1).forEach(function (r) {
@@ -487,7 +523,7 @@ function rowsToItems(rows) {
       if (key(z.id) === zraw || key(z.name.en) === zraw || (zraw && key(z.name.en).indexOf(zraw) === 0)) zid = z.id;
       (z.spots || []).forEach(function (sp) { if (key(sp.name) === zraw || (sraw && key(sp.name) === key(sraw))) { zid = zid || z.id; spot = sp.name; } });
     });
-    out.push({ day: day, start: tm(g(c.start)), end: tm(g(c.end)), zone: zid, spot: spot, type: TYPES[key(g(c.type))] || 'other', title: { en: g(c.en) || g(c.th), th: g(c.th) || g(c.en) }, by: g(c.by), note: { en: g(c.nen) || g(c.nth), th: g(c.nth) || g(c.nen) } });
+    out.push({ id: g(c.id), day: day, start: tm(g(c.start)), end: tm(g(c.end)), zone: zid, spot: spot, type: TYPES[key(g(c.type))] || 'other', title: { en: g(c.en) || g(c.th), th: g(c.th) || g(c.en) }, by: g(c.by), note: { en: g(c.nen) || g(c.nth), th: g(c.nth) || g(c.nen) } });
   });
   return out;
 }
@@ -781,8 +817,10 @@ function focusPin(id, spot) {
   el.classList.add('focus', 'show');
 }
 function toggleSave(id) {
-  var i = S.saved.indexOf(id); if (i >= 0) S.saved.splice(i, 1); else S.saved.push(id);
-  store.set('saved', S.saved);
+  var i = S.saved.indexOf(id), was = store.get('savedWas', {});
+  if (i >= 0) { S.saved.splice(i, 1); delete was[id]; }
+  else { S.saved.push(id); ITEMS.forEach(function (it) { if (it.id === id) was[id] = it.auto; }); }
+  store.set('saved', S.saved); store.set('savedWas', was);
 }
 
 document.addEventListener('click', function (e) {
@@ -790,7 +828,7 @@ document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-act]'); if (!b) return;
   var a = b.dataset.act, v = b.dataset.v, id = b.dataset.id;
   if (a === 'view') { e.preventDefault(); closeSheet(); setView(v); }
-  else if (a === 'lang') { S.lang = v; store.set('lang', v); render(true); }
+  else if (a === 'lang') { S.lang = v; store.set('lang', v); render(true); if (!$('#fresh').hidden) showFresh(); }
   else if (a === 'day') { S.day = +v; render(true); }
   else if (a === 'mode') { S.mode = v; render(true); }
   else if (a === 'fzone') { S.zone = v; render(true); }
@@ -824,7 +862,14 @@ loadProgramme();
 var c0 = clock(); if (c0.phase === 'on') S.day = c0.day;
 var h0 = location.hash.slice(1); if (VIEWS.indexOf(h0) >= 0) S.view = h0;
 render();
-if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) { try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {} }
+/* The guide opens from the copy saved on the phone and checks for a newer one behind the scenes (sw.js).
+   When one has arrived, a small bar offers it. */
+function showFresh() { var f = $('#fresh'); $('#fresh-t').textContent = t('fresh'); $('#fresh-b').textContent = t('refresh'); f.hidden = false; }
+$('#fresh-b').addEventListener('click', function () { location.reload(); });
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) { try {
+  navigator.serviceWorker.addEventListener('message', function (e) { if (e.data === 'rewild-fresh') showFresh(); });
+  navigator.serviceWorker.register('sw.js').then(function () { var c = navigator.serviceWorker.controller; if (c) c.postMessage('rewild-ask'); }).catch(function () {});
+} catch (e) {} }
 })();
 </script>
 </body>

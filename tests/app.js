@@ -9,10 +9,13 @@ let bad = 0;
 const ok = (pass, what) => { if (!pass) bad++; console.log((pass ? 'ok   ' : 'FAIL ') + what); };
 
 (async () => {
+  const net = { stuck: false, extra: '', held: [] };   // stuck: a crowded signal, requests are taken and never answered; extra: a later edit to data.js
   const srv = http.createServer((q, r) => {
+    if (net.stuck) { net.held.push(q.socket); return; }
     const f = path.join(dir, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html'));
     if (!f.startsWith(dir) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
-    r.writeHead(200, { 'content-type': TYPES[f.split('.').pop()] || 'application/octet-stream' }); r.end(fs.readFileSync(f));
+    r.writeHead(200, { 'content-type': TYPES[f.split('.').pop()] || 'application/octet-stream' });
+    r.end(/data\.js$/.test(f) ? fs.readFileSync(f, 'utf8') + net.extra : fs.readFileSync(f));
   }).listen(0);
   const base = 'http://localhost:' + srv.address().port + '/';
   const b = await chromium.launch();
@@ -82,7 +85,53 @@ const ok = (pass, what) => { if (!pass) bad++; console.log((pass ? 'ok   ' : 'FA
   ok(got[1].length === 1 && /18:30 19:30 Evening band Cave Stage/.test(got[1][0]), 'sheet: a date in the Day column works, and hidden rows stay hidden');
   ok(got[2].length === 1 && /19:00 20:30 Film night Earth School · Film for Change/.test(got[2][0]), 'sheet: 12-hour times and a spot named in the Zone column work');
 
-  // 5. no sideways scrolling on any screen size
+  // 5. My plan survives edits to the programme
+  const head = 'ID,Day,Start,End,Zone,Spot,Type,Title EN,Title TH,With,Note EN,Note TH,Hide\n';
+  let plan = head +
+    'y1,Fri,9:00,10:00,Mind & Body Garden,Stardome,Yoga,Morning yoga,โยคะ,,,,\n' +
+    ',Fri,11:00,12:00,Sharing Stage,,Talk,Morning talk,เสวนา,,,,\n' +
+    ',Fri,13:00,14:00,Earth School,,Workshop,Seed class,เมล็ดพันธุ์,,,,\n';
+  p = await open(base + '?preview=0', {}, async pg => {
+    await pg.route('**/data.js', async r => { const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()) + '\nwindow.REWILD.programmeCsv="https://sheet.invalid/plan.csv";' }); });
+    await pg.route('https://sheet.invalid/**', r => r.fulfill({ status: 200, contentType: 'text/csv', headers: { 'access-control-allow-origin': '*' }, body: plan }));
+  });
+  await p.waitForTimeout(400); await tab(p, 'schedule'); await p.click('[data-act="day"][data-v="0"]'); await p.waitForTimeout(200);
+  for (let i = 0; i < 3; i++) await p.locator('.view-schedule .heart').nth(i).click();
+  plan = head +
+    'y1,Fri,15:00,16:00,Cave Stage,,Yoga,Sunset yoga,โยคะ,,,,\n' +              // has an ID: time, place and name all changed
+    ',Fri,11:30,12:30,Sharing Stage,,Talk,Morning talk,เสวนา,,,,\n' +           // no ID: moved half an hour
+    ',Fri,11:00,12:00,Cave Stage,,Music,Something new,ใหม่,,,,\n';              // new, and Seed class is gone
+  await p.reload(); await p.waitForSelector('#tabs a'); await p.waitForTimeout(500);
+  await tab(p, 'schedule'); await p.click('[data-act="day"][data-v="0"]'); await p.click('[data-act="mode"][data-v="mine"]'); await p.waitForTimeout(200);
+  const mine = await p.evaluate(() => [...document.querySelectorAll('.view-schedule .ev')].map(e => e.innerText.replace(/\s+/g, ' ').trim()));
+  ok(mine.some(x => /15:00 16:00 Sunset yoga/.test(x)), 'my plan: a session with an ID stays saved when its time, place and name change');
+  ok(mine.some(x => /11:30 12:30 Morning talk/.test(x)), 'my plan: a session without an ID stays saved when its time moves');
+  ok(mine.length === 2, 'my plan: a cancelled session leaves, and nothing unrelated is added (' + mine.length + ' saved)');
+
+  // 6. a crowded signal: the guide opens from the copy on the phone, and offers a newer one when it arrives
+  {
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, locale: 'en-GB' });
+    const pg = await ctx.newPage();
+    pg.on('pageerror', e => errs.push(String(e)));
+    await pg.goto(base + '?preview=1'); await pg.waitForSelector('#tabs a');
+    await pg.evaluate(() => navigator.serviceWorker.ready.then(() => new Promise(r => { const go = () => navigator.serviceWorker.controller ? r() : setTimeout(go, 50); go(); })));
+    await pg.reload(); await pg.waitForSelector('#tabs a'); await pg.waitForTimeout(500);
+    ok(await pg.locator('#fresh').isHidden(), 'no update bar when nothing has changed');
+    net.stuck = true;
+    const t0 = Date.now(); let opened = true;
+    await pg.reload({ timeout: 4000 }).then(() => pg.waitForSelector('.view-home .ev', { timeout: 2000 })).catch(() => { opened = false; });
+    ok(opened, 'opens from the saved copy while the network hangs' + (opened ? ' (' + (Date.now() - t0) + ' ms)' : ''));
+    net.stuck = false; net.held.forEach(s => s.destroy()); await pg.waitForTimeout(800);   // let the browser's own retries of the hung requests finish first
+    net.extra = '\nwindow.REWILD.edited = true;';
+    await pg.reload(); await pg.waitForSelector('#tabs a');
+    const bar = await pg.waitForSelector('#fresh:not([hidden])', { timeout: 4000 }).then(() => true, () => false);
+    ok(bar && !(await pg.evaluate(() => window.REWILD.edited)), 'after an edit, the saved copy still opens first and the update bar appears');
+    if (bar) { await pg.click('#fresh-b'); await pg.waitForSelector('#tabs a'); await pg.waitForTimeout(500); }
+    ok(await pg.evaluate(() => window.REWILD.edited === true) && await pg.locator('#fresh').isHidden(), 'tapping the bar shows the edited guide, and the bar goes');
+    net.extra = ''; await ctx.close();
+  }
+
+  // 7. no sideways scrolling on any screen size
   let wide = 0;
   for (const [w, h] of [[320, 568], [360, 640], [390, 844], [430, 932], [768, 1024], [1280, 800]]) for (const lang of ['en', 'th']) {
     p = await open(base + '?preview=1', { viewport: { width: w, height: h }, locale: lang === 'th' ? 'th-TH' : 'en-GB' });
