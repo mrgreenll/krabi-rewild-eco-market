@@ -57,6 +57,7 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVR
   await p.click('#btn-next');
   // step 2
   await tick('#f-category-food');
+  const productsStar = await p.locator('[data-f="products"] .req').count();   // want 0: the question is optional
   await p.fill('#f-products', 'Coconut pancakes cooked to order, served on banana leaf.');
   await tick('#f-source-local'); await tick('#f-source-handmade'); await tick('#f-diet-halal');
   await tick('#f-priceRange-u100'); await tick('#f-priceRange-p100');
@@ -106,6 +107,6 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVR
   await m.screenshot({ path: out + '5-mobile-th.png', fullPage: true });
   const overflow = await m.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   const fonts = await p.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family).filter((v, i, a) => a.indexOf(v) === i));
-  console.log(JSON.stringify({ step4, demoColumnSent: 'Demo or workshop' in (posted.row || {}), defaultLang, oldDraftLang, chosenEnglishStays, pauseButton, fmt, sendError, draftKeptAfterFail, draftClearedAfterSend, posts: posts.length, postedRef: posted.ref, postedPhotos: (posted.photos || []).length, postedKeys: Object.keys(posted), feesNoBadge, fees, nPhotos, errCount, appliancesShown, pledgeErr, consentErr, doneText, row: JSON.parse(row), restored, stepAfterReload, overflow, fonts, errors }, null, 1));
+  console.log(JSON.stringify({ productsStar, step4, demoColumnSent: 'Demo or workshop' in (posted.row || {}), defaultLang, oldDraftLang, chosenEnglishStays, pauseButton, fmt, sendError, draftKeptAfterFail, draftClearedAfterSend, posts: posts.length, postedRef: posted.ref, postedPhotos: (posted.photos || []).length, postedKeys: Object.keys(posted), feesNoBadge, fees, nPhotos, errCount, appliancesShown, pledgeErr, consentErr, doneText, row: JSON.parse(row), restored, stepAfterReload, overflow, fonts, errors }, null, 1));
   await b.close();
 })();

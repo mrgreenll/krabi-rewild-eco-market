@@ -802,7 +802,7 @@ const STEPS = [
   ]},
   {id:"products", fields:[
     {id:"category",type:"tiles",req:true,opts:Object.keys(CAT),col:"Category"},
-    {id:"products",type:"textarea",req:true,col:"Products"},
+    {id:"products",type:"textarea",col:"Products"},
     {id:"source",type:"checks",req:true,opts:["local","organic","handmade","upcycled"],col:"Product types"},
     {id:"diet",type:"checks",opts:["halal","vegan","vegetarian","glutenfree"],when:isFood,col:"Dietary"},
     {id:"priceRange",type:"checks",opts:["u100","p100","p500","o1000"],col:"Price range (THB)"},
