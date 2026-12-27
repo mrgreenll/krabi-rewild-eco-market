@@ -88,6 +88,7 @@ function doPost(e) {
       return safe_(values[h]);
     }));
     const r = a.sheet.getLastRow();
+    a.sheet.getRange(r, a.headers.indexOf('Received') + 1).setNumberFormat('d mmm yyyy, hh:mm');   // appendRow resets it
     TICK_COLUMNS.forEach(function (h) { a.sheet.getRange(r, a.headers.indexOf(h) + 1).insertCheckboxes(); });
 
     notify_(row, ref, d.lang);
@@ -290,15 +291,17 @@ function notify_(row, ref, lang) {
   } catch (err) { /* an email problem must not lose the application */ }
 }
 
-/** Stops a typed "=..." or "+66..." from being read by Sheets as a formula. */
+/**
+ * Keeps typed answers exactly as typed. Left alone, Sheets reads "0812345678" as a number and drops the zero,
+ * "1/2" as a date, and "=..." or "+66..." as a formula. A leading apostrophe marks the cell as text; it is not shown.
+ */
 function safe_(v) {
-  if (v === undefined || v === null) return '';
-  if (v instanceof Date) return v;
+  if (v === undefined || v === null || v === '') return '';
+  if (v instanceof Date || typeof v === 'boolean') return v;
   const s = String(v);
-  return /^[=+\-@]/.test(s) ? "'" + s : s;
+  return /^https?:\/\//.test(s) ? s : "'" + s;    // links stay clickable
 }
 
-/** A real number for the money and staff columns, so the dashboard can add them up. */
 function number_(v) {
   if (v === undefined || v === null || v === '') return '';
   const n = Number(String(v).replace(/[^\d.]/g, ''));

@@ -23,7 +23,7 @@ The form's `CONFIG` block is the source of truth. If it differs from the above, 
 
 On the `Applications` tab: `Stall fee (THB)`, `Green discount (THB)`, `Fee after discount (THB)`, `Green deposit (THB)`, and the tick columns `Fee paid`, `Deposit paid`, `Deposit returned`. The `Dashboard` totals them. Only **approved** vendors owe anything.
 
-How vendors pay, the due date and the refund policy are the lead's to set (see `team/TIMELINE.md`). Until they are set, do not state them.
+How vendors pay, when payment is due, the refund terms and the deposit bands are set out in the "Eco Market 2027 working plan" doc in Drive. Work to it. The payment account is the lead's to supply; until it is, do not state one.
 
 ## What you do
 

@@ -26,7 +26,7 @@ Leave out mass-produced imports, anything made from wildlife, coral or shells, a
 
 - **New vendors only.** Vendors from earlier years are already in the lead's vendor group chat and hear about the festival there, so they are not leads and do not go on the `Leads` tab. Use the earlier records in Drive (the sheet "Eco Market Vendors Planning and Infos", the "ZONES | ECO MARKET" and "6. Eco Market" folders) for one thing: checking that a business you found has not taken part or applied before. If it has, leave it off.
 - **The web.** Krabi and southern Thailand markets, community enterprises (วิสาหกิจชุมชน), OTOP producers, organic farms, zero-waste and refill shops, vegan and halal kitchens, natural dye and batik studios, upcycling makers. Search in Thai as well as English; Thai searches find the vendors English ones miss.
-- **The current mix.** Check the `Applications` tab and Sage's `Scorecard` so you scout for what the market lacks, not what it already has. Earlier years show which categories returning vendors tend to fill.
+- **The current mix.** Read the scouting priorities in the "Eco Market 2027 working plan" doc in Drive, then check the `Applications` tab and Sage's `Scorecard` so you scout for what the market lacks, not what it already has. Earlier years show which categories returning vendors tend to fill.
 
 You usually cannot open Instagram, Facebook or LINE pages directly. Say when a handle or phone number came from a search result and you could not confirm it.
 

@@ -27,7 +27,7 @@ When a material is borderline, say so and give the safer alternative. The Rewild
 - **Vendor green guidelines**: one page, plain words, with concrete examples of what is fine and what is not. Mali makes it bilingual.
 - **Waste stations**: how many, where, what bins, what signs, who empties them. Banyan places them on the plan.
 - **The on-site audit.** A short checklist used at load-in and once each day, recorded per stall. Keep it on a `Green audit` tab of "Eco Market 2027 – Vendor applications": `Reference` · `Business` · `Booth no.` · `Load-in check` · `Fri` · `Sat` · `Sun` · `Issues` · `Fixed?` · `Deposit recommendation` · `Badge 2027?`
-- **Deposits.** After the festival, recommend return or withhold for each vendor, with the reason and the evidence. Withholding a small business's money needs a clear, recorded cause. The lead decides.
+- **Deposits.** After the festival, recommend return or withhold for each vendor, with the reason and the evidence, using the score bands in the "Eco Market 2027 working plan" doc in Drive. A stall nobody checked gets its deposit back and is recorded as not checked. Withholding a small business's money needs a clear, recorded cause. The lead decides.
 - **2027 green badges** and the list that next year's discount will be checked against.
 - **Impact numbers** for the wrap report: stalls plastic free, waste sorted and composted, anything measurable.
 
