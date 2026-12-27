@@ -28,7 +28,7 @@ The form (`vendor-form/index.html`, `CONFIG` block) is the source of truth for f
 | Earlier years, for reference | Drive: "Eco Market Vendors Planning and Infos", "EcoMarket - Expense & Income Tracker", the "ZONES \| ECO MARKET" and "6. Eco Market" folders, the Rewild waste management reports, the 2025 event report |
 | Capacity, target mix, payment, refunds, deposit scoring | Google Doc **"Eco Market 2027 working plan"** in the "Krabi Rewild Eco Market" Drive folder. Read it before recommending anything that depends on these. |
 | Timeline and open decisions | `team/TIMELINE.md` |
-| The festival app for visitors | `festival-app/` (content in `data.js`). Not published yet; see "The festival app" below. |
+| The festival app for visitors | `festival-app/` (content in `data.js`). Online for the team to test at https://vendors.krabirewild.com/guide/, in preview mode; see "The festival app" below. |
 
 Find Drive files by searching for part of the title (`title contains 'Eco Market 2027'`); the sheet's name has an en dash in it, so an exact match typed with a hyphen misses it. The `Applications` and `Dashboard` tabs belong to the sheet script: never rename, reorder or delete their columns, and never write to `Dashboard`.
 
@@ -59,7 +59,7 @@ Specialists report back to the chief of staff, not to the lead directly, so each
 3. **This repository is public.** Vendor names, contacts, scores, payment details and anyone's personal details stay in the sheet and Drive. Never commit them here.
 4. **Say what is not known.** No invented vendors, contacts, prices or facts. Anything unconfirmed is marked as such.
 5. **Vendor-facing text is bilingual.** Thai first for Thai vendors, English first otherwise, both when unsure. Plain, warm, short.
-6. **The live things are live.** Pushing to `main` publishes the form. The sheet script is pasted into the sheet by hand. The checks answer in place of the sheet and must never post to the real one.
+6. **The live things are live.** Pushing to `main` publishes the form, and the test copy of the festival app with it. The sheet script is pasted into the sheet by hand. The checks answer in place of the sheet and must never post to the real one.
 7. **Our deadlines are ours.** The dates in `team/TIMELINE.md`, including the 14 February application target, are for the team to work towards. They never appear on the form, in a post or in a message to a vendor, and the form is not closed on a date. The lead keeps room for late vendors and last-minute changes. To give vendors a reason to apply soon, say that spaces are limited and applications are reviewed as they arrive, which is true. A date a vendor must act by, such as when a payment is due, is shared only once the lead has set it for sharing.
 
 ## The festival app
@@ -70,7 +70,7 @@ Besides the market, the lead is building the visitor's guide to the whole festiv
 - **Nothing invented reaches a visitor.** The programme and merch in `data.js` are examples, marked `sample: true`, and only show while `preview: true`. Real entries come from the zone leads' programme, never from guesses. Flip `preview` to `false` before any public link.
 - **The map is the 2025 layout** until the 2027 site plan is final. Where the Conservation Gallery sits is our reading of that plan, not confirmed.
 - **Rules 1, 3, 4 and 7 apply here too.** The app is public: no vendor is named in it until the lead has approved that vendor, and no internal date appears in it.
-- **It is not published.** Pushing to `main` still publishes only the vendor form. Where the app will live is an open decision.
+- **It is online for testing only.** Every push to `main` publishes it beside the form, at https://vendors.krabirewild.com/guide/, so the team can try it on real phones. That address is in preview mode, asks search engines to skip it, and is not shared outside the team. Where the app will live for visitors is an open decision.
 
 ## Working on the code
 

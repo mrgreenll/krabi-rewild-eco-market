@@ -407,6 +407,8 @@ var KIND = { gate: 'gate', info: 'info', wc: null, waste: 'waste', merch: 'tee',
 /* ---------- state ---------- */
 var qs = new URLSearchParams(location.search);
 var PREVIEW = qs.has('preview') ? qs.get('preview') !== '0' : !!D.preview;
+/* While the guide shows example content it asks search engines to leave it alone. */
+if (PREVIEW) { var nx = document.createElement('meta'); nx.name = 'robots'; nx.content = 'noindex, nofollow'; document.head.appendChild(nx); }
 var VIEWS = ['home', 'schedule', 'map', 'merch', 'info'];
 var S = {
   lang: store.get('lang', null) || (/^th/i.test(navigator.language || '') ? 'th' : 'en'),

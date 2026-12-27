@@ -5,7 +5,7 @@ The vendor application form for the Eco Market at the Krabi Rewild festival, 26 
 | Folder | What it is |
 |---|---|
 | `vendor-form/` | The form vendors fill in. One page (`index.html`) plus its images. Published to GitHub Pages on every push to `main`. |
-| `festival-app/` | The festival guide for visitors: what is on now, the programme by day and zone, music and shows, a site map, merch and practical info, in English and Thai. One page (`index.html`), its content (`data.js`) and images. Not published anywhere yet. |
+| `festival-app/` | The festival guide for visitors: what is on now, the programme by day and zone, music and shows, a site map, merch and practical info, in English and Thai. One page (`index.html`), its content (`data.js`) and images. Published beside the form at `/guide/` for the team to test, in preview mode; not yet announced to visitors. |
 | `back-office/` | `Code.gs`, the Google Apps Script behind the vendor Google Sheet. It receives each application, saves the photos to Drive and keeps the Dashboard tab counted. It is pasted into the sheet by hand; pushing here does not update the sheet. |
 | `tests/` | Browser checks run before each change goes out. They answer in place of the sheet, so they never add rows to it. |
 | `.claude/agents/` | The Eco Market team: nine specialist agents (scouting, curation, vendor relations, site operations, green rules, finance, monitoring, promotion, the form). `CLAUDE.md` lists who does what and the rules they share. |

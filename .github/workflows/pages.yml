@@ -1,9 +1,10 @@
-# Publishes the vendor form (the vendor-form folder) to GitHub Pages on every push to main.
+# Publishes the vendor form (the vendor-form folder) to GitHub Pages on every push to main,
+# with the festival guide (the festival-app folder) beside it at /guide/ for the team to test.
 name: Publish vendor form
 on:
   push:
     branches: [main]
-    paths: ['vendor-form/**', '.github/workflows/pages.yml']
+    paths: ['vendor-form/**', 'festival-app/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,8 +22,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Put the form at the top and the guide at /guide/
+        run: |
+          mkdir -p _site/guide
+          cp -r vendor-form/. _site/
+          cp -r festival-app/. _site/guide/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: vendor-form
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
