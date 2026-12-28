@@ -88,10 +88,11 @@ node tests/sheet-script/harness.js "$PWD/back-office/Code.gs"
 
 ```bash
 node tests/fit.js "$PWD/vendor-form/index.html"
+node tests/facts.js "$PWD/vendor-form/index.html"
 ```
 
 ```bash
 node tests/app.js "$PWD/festival-app"
 ```
 
-Run the first four before any change to the form or the script goes out, and the fifth before any change to the festival app. The last one confirms the opening poster, button included, fits on one screen from small phones to wide desktops.
+Run the first five before any change to the form or the script goes out, and the last one before any change to the festival app. `fit.js` confirms the opening poster, button included, fits on one screen from small phones to wide desktops. `facts.js` covers the key facts section under the poster: the pegged tags, their prices and the photo ribbon.
