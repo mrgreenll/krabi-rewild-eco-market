@@ -597,7 +597,7 @@ en: {
   "o.category.wellness":"Wellness and body care","o.category.craft":"Arts and crafts",
   "o.category.clothing":"Clothing and textiles","o.category.plants":"Plants and farm produce","o.category.other":"Something else",
   "f.products":"List what you will sell",
-  "f.products.hint":"Everything you plan to bring. Only approved items can be sold at the market.",
+  "f.products.hint":"Everything you plan to bring.",
   "f.source":"What describes your products?",
   "o.source.local":"Locally sourced","o.source.organic":"Organic","o.source.handmade":"Handmade","o.source.upcycled":"Upcycled",
   "f.diet":"Does your menu include any of these?",
@@ -638,8 +638,7 @@ en: {
   "o.pledges.p2":"Use compostable or reusable packaging only",
   "o.pledges.p3":"Sort waste into the compost and recycling bins, and compost food scraps on site",
   "o.pledges.p4":"Pay the {dep} green deposit, returned after the festival when the guidelines are met",
-  "o.pledges.p5":"Sell only the items approved from this application",
-  "v.pledges.all":"Agreed to all five",
+  "v.pledges.all":"Agreed to all four",
   "f.consent":"The Krabi Rewild team may contact me about this application.",
   "rev.edit":"Edit","rev.empty":"Not answered",
   "preview.note":"Preview mode: this form is not connected yet, so sending is switched off.",
@@ -712,7 +711,7 @@ th: {
   "o.category.wellness":"สุขภาพและดูแลร่างกาย","o.category.craft":"ศิลปะและงานฝีมือ",
   "o.category.clothing":"เสื้อผ้าและสิ่งทอ","o.category.plants":"ต้นไม้และผลผลิตจากสวน","o.category.other":"อื่น ๆ",
   "f.products":"ระบุสินค้าที่จะนำมาขาย",
-  "f.products.hint":"ใส่ทุกรายการที่ตั้งใจจะนำมา จำหน่ายได้เฉพาะรายการที่ได้รับอนุมัติ",
+  "f.products.hint":"ใส่ทุกรายการที่ตั้งใจจะนำมา",
   "f.source":"สินค้าของคุณเป็นแบบไหน",
   "o.source.local":"วัตถุดิบท้องถิ่น","o.source.organic":"ออร์แกนิก","o.source.handmade":"ทำมือ","o.source.upcycled":"อัปไซเคิล",
   "f.diet":"เมนูของคุณมีตัวเลือกเหล่านี้ไหม",
@@ -753,8 +752,7 @@ th: {
   "o.pledges.p2":"ใช้เฉพาะบรรจุภัณฑ์ที่ย่อยสลายได้หรือใช้ซ้ำได้",
   "o.pledges.p3":"แยกขยะลงถังหมักและถังรีไซเคิล และทิ้งเศษอาหารลงถังหมักในงาน",
   "o.pledges.p4":"ชำระเงินมัดจำจัดการขยะ {dep} ซึ่งจะได้รับคืนหลังจบงานเมื่อปฏิบัติตามแนวทาง",
-  "o.pledges.p5":"จำหน่ายเฉพาะสินค้าที่ได้รับอนุมัติตามใบสมัครนี้",
-  "v.pledges.all":"ยอมรับครบทั้งห้าข้อ",
+  "v.pledges.all":"ยอมรับครบทั้งสี่ข้อ",
   "f.consent":"ยินยอมให้ทีมงาน Krabi Rewild ติดต่อกลับเกี่ยวกับใบสมัครนี้",
   "rev.edit":"แก้ไข","rev.empty":"ยังไม่ได้ตอบ",
   "preview.note":"โหมดตัวอย่าง แบบฟอร์มยังไม่ได้เชื่อมต่อ จึงยังส่งข้อมูลไม่ได้",
@@ -802,7 +800,7 @@ const STEPS = [
   ]},
   {id:"products", fields:[
     {id:"category",type:"tiles",req:true,opts:Object.keys(CAT),col:"Category"},
-    {id:"products",type:"textarea",req:true,col:"Products"},
+    {id:"products",type:"textarea",col:"Products"},
     {id:"source",type:"checks",req:true,opts:["local","organic","handmade","upcycled"],col:"Product types"},
     {id:"diet",type:"checks",opts:["halal","vegan","vegetarian","glutenfree"],when:isFood,col:"Dietary"},
     {id:"priceRange",type:"checks",opts:["u100","p100","p500","o1000"],col:"Price range (THB)"},
@@ -821,7 +819,7 @@ const STEPS = [
   {id:"waste", fields:[
     {id:"packaging",type:"checks",req:true,stack:true,opts:["none","leaf","paper","bamboo","cloth","compost","reuse","glass","byo"],col:"Packaging"},
     {id:"story",type:"textarea",col:"Sustainable practices"},
-    {id:"pledges",type:"checks",req:"all",stack:true,opts:["p1","p2","p3","p4","p5"],col:"Promise"}
+    {id:"pledges",type:"checks",req:"all",stack:true,opts:["p1","p2","p3","p4"],col:"Promise"}
   ]},
   {id:"review"}
 ];
@@ -1228,7 +1226,7 @@ function updateStall(){
     h("dt",null, t("stall.deposit")), h("dd",null, baht(CONFIG.deposit)),
     ...(fee == null ? [] : [h("dt",{class:"sum"}, t("stall.total")), h("dd",{class:"sum"}, baht(fee - off + CONFIG.deposit))]));
   const badges = [];
-  if ((state.pledges || []).length === 5) badges.push(h("li",{class:"badge pledge"}, ic("leaf"), t("stall.pledge")));
+  if (filled(FIELDS.find(f => f.id === "pledges"))) badges.push(h("li",{class:"badge pledge"}, ic("leaf"), t("stall.pledge")));
   for (const o of (state.source || [])) badges.push(h("li",{class:"badge"}, t("o.source."+o)));
   if (isFood(state)) for (const d of (state.diet || [])) badges.push(h("li",{class:"badge"}, t("o.diet."+d)));
   $("stall-badges").replaceChildren(...badges);
