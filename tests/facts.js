@@ -30,6 +30,22 @@ const { chromium } = require('playwright');
     if (errs.length) fails.push(`${name}: ${errs.join('; ')}`);
     await ctx.close();
   }
+  // the tags swing: hold each pair at the end of the swing that leans them together, and make sure neither covers the other's words
+  out.swing = {};
+  for (const width of [1440, 1280, 1041, 1040, 800, 390, 320]) {
+    const p = await b.newPage({ viewport: { width, height: 800 } });
+    await p.goto(url); await p.locator('#tags').scrollIntoViewIfNeeded(); await p.waitForTimeout(1300);
+    const r = await p.evaluate(() => { const cards = [...document.querySelectorAll('.ptag')], grid = getComputedStyle(document.querySelector('.tags'));
+      const cols = grid.gridTemplateColumns.split(' ').length, sw = parseFloat(grid.getPropertyValue('--sw')), pad = parseFloat(getComputedStyle(cards[0]).paddingLeft);
+      const hold = (c, sign) => { c.style.animation = 'none'; c.style.rotate = (parseFloat(getComputedStyle(c).getPropertyValue('--r0')) + sign * sw) + 'deg'; };
+      let gap = 1e9; for (let i = 0; i + 1 < cards.length; i++) { if (!((i + 1) % cols)) continue; hold(cards[i], -1); hold(cards[i + 1], 1);
+        gap = Math.min(gap, cards[i + 1].getBoundingClientRect().left - cards[i].getBoundingClientRect().right); }
+      return { cols, sw, gap: Math.round(gap), pad, overflow: document.documentElement.scrollWidth - innerWidth }; });
+    out.swing[width] = r;
+    if (r.gap < 2 - r.pad) fails.push(`swing at ${width}px: neighbours overlap by ${-r.gap}px, more than the ${r.pad}px margin around the words`);
+    if (r.overflow > 0) fails.push(`swing at ${width}px: page is ${r.overflow}px too wide`);
+    await p.close();
+  }
   await b.close();
   console.log(JSON.stringify(out, null, 1));
   console.log(fails.length ? 'FAILED\n' + fails.join('\n') : 'key facts section: all good');
