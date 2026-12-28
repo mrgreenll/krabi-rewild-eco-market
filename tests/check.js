@@ -79,7 +79,8 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVR
   await tick('#f-packaging-leaf'); await p.fill('#f-story', 'Local coconuts, no plastic, leftovers go to compost.');
   await p.click('#btn-next');
   const pledgeErr = await p.locator('#err-pledges').isVisible();
-  for (const k of ['p1', 'p2', 'p3', 'p4', 'p5']) await tick('#f-pledges-' + k);
+  const pledgeBoxes = await p.locator('[data-f="pledges"] input[type=checkbox]').count();   // want 4
+  for (const k of ['p1', 'p2', 'p3', 'p4']) await tick('#f-pledges-' + k);
   await p.click('#btn-next');
   await p.waitForTimeout(200);
   await p.locator('.apply-grid').screenshot({ path: out + '3-review.png' });
@@ -107,6 +108,6 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVR
   await m.screenshot({ path: out + '5-mobile-th.png', fullPage: true });
   const overflow = await m.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   const fonts = await p.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family).filter((v, i, a) => a.indexOf(v) === i));
-  console.log(JSON.stringify({ productsStar, step4, demoColumnSent: 'Demo or workshop' in (posted.row || {}), defaultLang, oldDraftLang, chosenEnglishStays, pauseButton, fmt, sendError, draftKeptAfterFail, draftClearedAfterSend, posts: posts.length, postedRef: posted.ref, postedPhotos: (posted.photos || []).length, postedKeys: Object.keys(posted), feesNoBadge, fees, nPhotos, errCount, appliancesShown, pledgeErr, consentErr, doneText, row: JSON.parse(row), restored, stepAfterReload, overflow, fonts, errors }, null, 1));
+  console.log(JSON.stringify({ pledgeBoxes, promiseSent: (posted.row || {}).Promise, productsStar, step4, demoColumnSent: 'Demo or workshop' in (posted.row || {}), defaultLang, oldDraftLang, chosenEnglishStays, pauseButton, fmt, sendError, draftKeptAfterFail, draftClearedAfterSend, posts: posts.length, postedRef: posted.ref, postedPhotos: (posted.photos || []).length, postedKeys: Object.keys(posted), feesNoBadge, fees, nPhotos, errCount, appliancesShown, pledgeErr, consentErr, doneText, row: JSON.parse(row), restored, stepAfterReload, overflow, fonts, errors }, null, 1));
   await b.close();
 })();

@@ -46,7 +46,7 @@ const G={
 const api = new Function(...Object.keys(G), src + '\nreturn { setup, doPost, onOpen, rebuildDashboard, doGet };')(...Object.values(G));
 
 const png='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFElEQVR4nGP8z8Dwn4GBgYGJAQoAHxcCAk+Uzr4AAAAASUVORK5CYII=';
-const base={ 'Contact person':'A','LINE ID':'','Email':'','Social':'','Preferred contact':'LINE','Based in':'Ao Nang','About':'x','Products':'y','Price range (THB)':'Under 100','Appliances':'','Notes':'','Packaging':'Paper or cardboard','Sustainable practices':'z','Promise':'Agreed to all five','Green deposit (THB)':500 };
+const base={ 'Contact person':'A','LINE ID':'','Email':'','Social':'','Preferred contact':'LINE','Based in':'Ao Nang','About':'x','Products':'y','Price range (THB)':'Under 100','Appliances':'','Notes':'','Packaging':'Paper or cardboard','Sustainable practices':'z','Promise':'Agreed to all four','Green deposit (THB)':500 };
 const V=(name,cat,size,days,staff,elec,cook,types,diet,demo,claim,phone,email)=>{ const fee=size==='2 × 2 m'?1200:2000, off=claim?fee*0.1:0;
   return Object.assign({},base,{ 'Business name':name,'Category':cat,'Stall size':size,'Days':days,'Staff':staff,'Electricity':elec,'Cooking':cook,'Product types':types,'Dietary':diet,'Demo or workshop':demo,'2025 green vendor (claimed)':claim?'Yes':'','Stall fee (THB)':fee,'Green discount (THB)':off||'','Fee after discount (THB)':fee-off,'Phone / WhatsApp':phone||'0812345678','Email':email||'' }); };
 const ALL='Fri 26, Sat 27, Sun 28';
